@@ -60,22 +60,22 @@
       ]
     },
     {
-      "slug": "tropical-courtyard-pavilion",
+      "slug": "modern-market",
       "index": "02",
       "status": "upcoming",
-      "category": "Upcoming Project",
+      "category": "Public & Commercial · Upcoming",
       "year": "2025",
-      "title": "Tropical Courtyard Pavilion",
-      "summary": "Modular archive slot ready for your next architectural study — add renders and case study narrative directly in data/projects.json."
+      "title": "Modern Market",
+      "summary": "A contemporary tropical market reimagining Indonesia’s traditional communal trading culture through shaded public plazas, natural cross-ventilation, and a clear structural rhythm."
     },
     {
-      "slug": "urban-adaptive-dwelling",
+      "slug": "vertical-kampung",
       "index": "03",
       "status": "upcoming",
-      "category": "Upcoming Project",
+      "category": "Urban Housing · Upcoming",
       "year": "2025",
-      "title": "Urban Adaptive Dwelling",
-      "summary": "Modular archive slot ready for your next residential or competition entry — scales automatically as your studio portfolio grows."
+      "title": "Vertical Kampung",
+      "summary": "A high-density vertical living concept that preserves the warmth, shared corridors, and social fabric of Indonesian kampung life within a breathable, climate-responsive stack."
     }
   ]
 }
