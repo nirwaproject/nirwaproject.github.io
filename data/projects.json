@@ -1,0 +1,81 @@
+{
+  "studio": "Nirwa Space",
+  "projects": [
+    {
+      "slug": "rumah-nusantara",
+      "index": "01",
+      "status": "featured",
+      "category": "Competition · Residential",
+      "year": "2025",
+      "title": "Rumah Nusantara — BTN Housing Competition",
+      "shortTitle": "Rumah Nusantara",
+      "subtitle": "BTN Nusantara Housing Competition · A contemporary tropical residence rooted in Indonesian spatial warmth, natural ventilation, and affordable modular craft.",
+      "summary": "A compact, breathable Indonesian residence centered around a sunlit inner garden spine. Designed to balance passive tropical cooling, warm local materiality, and affordable structural modularity.",
+      "specs": "Residential · 2025 · AutoCAD / SketchUp / Enscape",
+      "homeImage": "./assets/images/rumah-nusantara-entrance.jpg",
+      "heroImage": "./assets/images/rumah-nusantara-elevation.jpg",
+      "metadata": [
+        { "label": "Typology", "value": "Residential Housing" },
+        { "label": "Program", "value": "BTN Competition 2025" },
+        { "label": "Strategy", "value": "Passive Tropical Cooling" },
+        { "label": "Tools", "value": "AutoCAD · SketchUp · Enscape" }
+      ],
+      "narratives": [
+        {
+          "eyebrow": "01 / Context & Brief",
+          "heading": "Reimagining affordable Nusantara housing for humid tropical climates.",
+          "body": "Compact urban plots often sacrifice daylight and airflow. Rumah Nusantara responds by carving an internal green court that pulls cool air across the living spine while shielding the facade with deep eaves and warm timber screens."
+        },
+        {
+          "eyebrow": "02 / Material & Tectonic Approach",
+          "heading": "Honest local materials paired with a disciplined structural grid.",
+          "body": "A clean modular column grid minimizes construction waste and simplifies future expansion, while textured plaster, natural timber louvers, and shaded thresholds create a calm, timeless domestic atmosphere."
+        }
+      ],
+      "plates": [
+        {
+          "src": "./assets/images/rumah-nusantara-hero.jpg",
+          "caption": "Plate 01 — Golden-Hour Street Perspective & Neighborhood Threshold"
+        },
+        {
+          "src": "./assets/images/rumah-nusantara-entrance.jpg",
+          "caption": "Plate 02 — Shaded Timber Soffit & Tactile Entry Detail"
+        },
+        {
+          "src": "./assets/images/rumah-nusantara-aerial.jpg",
+          "caption": "Plate 03 — Aerial Cluster Massing & Tropical Roof Rhythm"
+        },
+        {
+          "src": "./assets/images/rumah-nusantara-corridor.jpg",
+          "caption": "Plate 04 — Neighborhood Street Corridor & Human Scale"
+        },
+        {
+          "src": "./assets/images/rumah-nusantara-enscape-1.png",
+          "caption": "Plate 05 — Enscape Architectural Perspective Study"
+        },
+        {
+          "src": "./assets/images/rumah-nusantara-enscape-2.png",
+          "caption": "Plate 06 — Enscape Front Elevation & Material Study"
+        }
+      ]
+    },
+    {
+      "slug": "tropical-courtyard-pavilion",
+      "index": "02",
+      "status": "upcoming",
+      "category": "Upcoming Project",
+      "year": "2025",
+      "title": "Tropical Courtyard Pavilion",
+      "summary": "Modular archive slot ready for your next architectural study — add renders and case study narrative directly in data/projects.json."
+    },
+    {
+      "slug": "urban-adaptive-dwelling",
+      "index": "03",
+      "status": "upcoming",
+      "category": "Upcoming Project",
+      "year": "2025",
+      "title": "Urban Adaptive Dwelling",
+      "summary": "Modular archive slot ready for your next residential or competition entry — scales automatically as your studio portfolio grows."
+    }
+  ]
+}
