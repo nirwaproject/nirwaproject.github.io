@@ -72,52 +72,52 @@
       "slug": "vertical-kampung",
       "index": "03",
       "status": "published",
-      "category": "Urban Housing · Studio Ars. L.M.B.",
+      "category": "Urban Housing · SPA BLM (SAR. 5106)",
       "year": "2026",
       "title": "Kampung Vertikal Sekayu",
       "shortTitle": "Kampung Vertikal Sekayu",
-      "subtitle": "Transforming Semarang’s historic urban kampung (±150 KK near Masjid Sekayu) into a breathable, inclusive vertical community—preserving social warmth, UMKM livelihoods, and passive tropical comfort without displacing original residents.",
-      "summary": "A high-density vertical living concept in Kampung Sekayu, Semarang (±150 KK) that preserves guyub social corridors, UMKM micro-economy, and Masjid Sekayu heritage within a climate-responsive terracotta & biophilic stack.",
-      "specs": "Urban Housing · 2026 · SketchUp / AutoCAD / Nano Banana",
+      "subtitle": "Studio Perancangan Arsitektur Bangunan, Lingkungan & Manusia (SPA BLM · SAR. 5106 – 8 SKS, Gasal 2026) · Reimagining Kampung Sekayu (±150 KK on a 3,017.99 m² urban plot) into a resilient ≥26 m vertical kampung that resolves density, sanitation, stormwater, disaster mitigation, and microclimate without displacing original residents.",
+      "summary": "A ±10,000 m² vertical kampung on a 3,017.99 m² Kampung Sekayu plot (KDB 80%, KLB 2.4, RTH 40%, KDH 20%, ≥26 m) preserving guyub social corridors, UMKM livelihoods, and Masjid Sekayu heritage.",
+      "specs": "Urban Housing · 2026 · 3,017.99 m² · ±10,000 m² GFA · RTH 40%",
       "homeImage": "./assets/images/sekayu-hero-sw.jpg",
       "heroImage": "./assets/images/sekayu-hero-sw.jpg",
-      "heroCaption": "Plate 01 — Foggy Morning Street Perspective & Kampung Sekayu Context (Jl. Sekayu Raya · Semarang, 2026)",
+      "heroCaption": "Plate 01 — Foggy Morning Street Perspective & Kampung Sekayu Context (Jl. Sekayu Raya · Site 3,017.99 m² · Semarang, 2026)",
       "metadata": [
-        { "label": "Location", "value": "Jl. Sekayu Raya, Semarang (±150 KK)" },
-        { "label": "Typology", "value": "Vertical Kampung · Mixed-Use" },
-        { "label": "Approach", "value": "Behavioral & Ecological-Bioclimatic" },
-        { "label": "Tools", "value": "SketchUp · AutoCAD · Nano Banana" }
+        { "label": "Site Area", "value": "3,017.99 m² (Perimeter 224.65 m)" },
+        { "label": "Regulation", "value": "KDB 80% · KLB 2.4 · GSB 0 · KDH 20%" },
+        { "label": "Program", "value": "SPA BLM (SAR. 5106) · ±10,000 m²" },
+        { "label": "Height & RTH", "value": "GF + 7 Lt. + Rooftop (≥26 m) · RTH 40%" }
       ],
       "narratives": [
         {
-          "eyebrow": "01 / Context & Community Brief",
-          "heading": "Preserving Sekayu’s social fabric and micro-economy vertically.",
-          "body": "Field observation across Kampung Sekayu (±150 households, 20–50 years residency near historic Masjid Sekayu) revealed tight domestic spaces, narrow organic alleys, and active UMKM warungs & laundry livelihoods. Adopting Behavioral Architecture, wide ≥2 m gallery corridors replace traditional alleys while ≥20% communal floor area houses 4 folding-gate UMKM kiosks, cooperative, laundry (Lt. 2), and a timber Soko Guru Mushola, 3-step amphitheater, and skywalk (Lt. 5)."
+          "eyebrow": "01 / Context & TOR Brief (SPA BLM · SAR. 5106)",
+          "heading": "Resilient vertical living that keeps Sekayu’s social values intact.",
+          "body": "Commissioned under MK. SPA BLM (8 SKS, Gasal 2026, Unika Soegijapranata), the brief challenges students to resolve urban kampung density, sanitation, water, disaster mitigation, and climate stress without erasing vernacular life. Situated on a 3,017.99 m² pentagonal plot (perimeter 224.65 m, elev. 4.93–6.69 m) beside Mall Paragon and historic Masjid Sekayu, Behavioral Architecture drives wide ≥2 m gallery corridors, ≥20% communal floor area, 4 UMKM kiosks + laundry (Lt. 2), and a timber Soko Guru Mushola + amphitheater + skywalk (Lt. 5)."
         },
         {
-          "eyebrow": "02 / Bioclimatic & Site Strategy",
-          "heading": "Passive cooling, rainwater retention, and unobstructed ground access.",
-          "body": "With existing green open space limited to ~25%, elevated micro-heat, and an irregular pentagonal plot restricting fire-truck maneuverability (8.2 × 4 m), the design splits into two breathable towers connected by an atrium void and skywalk. Curved terracotta fins and zig-zag rosters filter heat and street noise, a 6 m Ground Floor secures emergency access and shaded retail, and a 5-pergola Rooftop Garden restores greenery and absorbs stormwater."
+          "eyebrow": "02 / Site Regulations, Bioclimatic & Mitigation Strategy",
+          "heading": "Meeting KDB 80%, KLB 2.4, KDH 20%, and RTH 40% across ≥26 m.",
+          "body": "Responding to strict site parameters (2,000–4,000 m² range, GSB 0, KTB max 9 floors, ±10,000 m² GFA) and narrow organic alleys, the massing splits into two breathable towers bridged by an atrium void and skywalk. A 6.0 m Ground Floor satisfies KDH 20% ground infiltration, fire-truck clearance (8.2 × 4 m), parking, and shaded shingle-canopy retail; curved terracotta fins and zig-zag rosters cut heat and noise; while vertical planters and a 5-pergola Rooftop Garden fulfill the 40% RTH target and absorb stormwater."
         }
       ],
       "kpis": [
-        { "value": "±150 KK", "title": "Original Sekayu Residents", "desc": "Zero displacement · UMKM & guyub culture preserved", "accent": "#8C5A3C" },
-        { "value": "~25% → RTH", "title": "Bioclimatic Microclimate", "desc": "Rooftop 5 pergolas, curved fins & rainwater retention", "accent": "#5E7153" },
-        { "value": "≥20% · ≥2 m", "title": "Behavioral Social Spine", "desc": "Wide gallery corridors, amphitheater & Lt. 5 Skywalk", "accent": "#8C5A3C" },
-        { "value": "GF 6.0 m", "title": "Site & Emergency Access", "desc": "Fire-truck clearance, organized parking & shingle canopy", "accent": "#24201D" }
+        { "value": "3,018 m²", "title": "Sekayu Site & Regulations", "desc": "Perimeter 224.65 m · KDB 80% · KLB 2.4 · GSB 0", "accent": "#8C5A3C" },
+        { "value": "40% RTH", "title": "Green & Stormwater Target", "desc": "KDH 20% ground infiltration + Rooftop 5 pergolas & planters", "accent": "#5E7153" },
+        { "value": "±10,000 m²", "title": "Vertical Massing (≥26 m)", "desc": "GF + 7 Floors + Rooftop (KTB max 9 floors) · ±150 KK", "accent": "#8C5A3C" },
+        { "value": "≥20% · ≥2 m", "title": "Behavioral & Mitigation", "desc": "Gallery corridors, 2 fire cores & GF 6 m emergency access", "accent": "#24201D" }
       ],
       "zoningDiagram": {
         "eyebrow": "03 / Spatial Program & Stacking",
         "heading": "3D Vertical Zoning Axonometric",
-        "meta": "8 Floors + Rooftop Garden · Generated from 3D BIM/SKP",
+        "meta": "GF + 7 Floors + Rooftop (≥26 m) · ±10,000 m² · RTH 40%",
         "src": "./assets/images/sekayu-zoning-3d.png",
-        "caption": "3D Exploded Vertical Zoning Axonometric — Kampung Vertikal Sekayu (8 Floors + Rooftop Garden)",
+        "caption": "3D Exploded Vertical Zoning Axonometric — Kampung Vertikal Sekayu (Site 3,017.99 m² · KDB 80% · KLB 2.4 · RTH 40%)",
         "layers": [
-          { "title": "05 · Rooftop Garden", "desc": "5 Curved Pergolas · Green Core Roofs · Rainwater Retention", "color": "#5E7153" },
+          { "title": "05 · Rooftop Garden (RTH 40%)", "desc": "5 Curved Pergolas · Green Core Roofs · Stormwater Retention", "color": "#5E7153" },
           { "title": "04 · Lt. 6–8 Typical Housing", "desc": "Cross-Ventilated Residential Units & ≥2 m Social Corridors", "color": "#6A6057" },
           { "title": "03 · Lt. 5 Communal & Culture", "desc": "Mushola Soko Guru Masjid Sekayu · 3-Step Amphitheater · Skywalk", "color": "#8C5A3C" },
           { "title": "02 · Lt. 2 Micro-Economy", "desc": "4 UMKM Folding-Gate Kiosks · Cooperative · Communal Laundry", "color": "#C48438" },
-          { "title": "01 · Ground Floor (6.0 m)", "desc": "Emergency Fire Access · Organized Parking · Shingle Canopy Retail", "color": "#24201D" }
+          { "title": "01 · Ground Floor 6.0 m (KDH 20%)", "desc": "Fire-Truck Access · Organized Parking · Shingle Canopy Retail", "color": "#24201D" }
         ]
       },
       "platesHeader": {

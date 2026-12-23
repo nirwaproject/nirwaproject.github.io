@@ -662,16 +662,21 @@ h1, h2 {
 
 .zoning-figure {
   margin: 0;
-  background: #FFFFFF;
-  border: 1px solid var(--border-warm);
-  border-radius: 2px;
-  overflow: hidden;
+  background: transparent;
+  border: none;
+  border-radius: 0;
+  overflow: visible;
+}
+
+.zoning-figure .plate-trigger {
+  background: transparent;
 }
 
 .zoning-figure .plate-trigger img {
   height: auto;
   width: 100%;
   object-fit: contain;
+  background: transparent;
 }
 
 .zoning-legend {
