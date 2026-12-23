@@ -77,12 +77,26 @@ a {
 }
 
 .brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
   font-family: var(--font-serif);
   font-weight: 500;
   font-size: 27px;
   letter-spacing: 0.01em;
   color: var(--ink-espresso);
   white-space: nowrap;
+}
+
+.brand-mark {
+  height: 38px;
+  width: auto;
+  flex-shrink: 0;
+  transition: transform 0.25s ease;
+}
+
+.brand:hover .brand-mark {
+  transform: rotate(-4deg) scale(1.04);
 }
 
 .brand-divider {
@@ -401,6 +415,31 @@ h1, h2 {
 .about-bio strong {
   color: var(--ink-espresso);
   font-weight: 500;
+}
+
+.studio-mascot-stamp {
+  margin: 28px 0 0;
+  display: inline-flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+}
+
+.studio-mascot-stamp img {
+  width: 175px;
+  height: auto;
+  transition: transform 0.25s ease;
+}
+
+.studio-mascot-stamp img:hover {
+  transform: translateY(-2px) rotate(-1.5deg);
+}
+
+.studio-mascot-stamp figcaption {
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--ink-taupe);
 }
 
 .discipline-list {
