@@ -56,11 +56,68 @@ const FALLBACK_DATA = {
     {
       slug: "vertical-kampung",
       index: "03",
-      status: "upcoming",
-      category: "Urban Housing · Upcoming",
-      year: "2025",
-      title: "Vertical Kampung",
-      summary: "A high-density vertical living concept that preserves the warmth, shared corridors, and social fabric of Indonesian kampung life within a breathable, climate-responsive stack."
+      status: "published",
+      category: "Urban Housing · Studio Ars. L.M.B.",
+      year: "2026",
+      title: "Kampung Vertikal Sekayu",
+      shortTitle: "Kampung Vertikal Sekayu",
+      subtitle: "Transforming Semarang’s historic urban kampung (±150 KK near Masjid Sekayu) into a breathable, inclusive vertical community—preserving social warmth, UMKM livelihoods, and passive tropical comfort without displacing original residents.",
+      summary: "A high-density vertical living concept in Kampung Sekayu, Semarang (±150 KK) that preserves guyub social corridors, UMKM micro-economy, and Masjid Sekayu heritage within a climate-responsive terracotta & biophilic stack.",
+      specs: "Urban Housing · 2026 · SketchUp / AutoCAD / Nano Banana",
+      homeImage: "./assets/images/sekayu-hero-sw.jpg",
+      heroImage: "./assets/images/sekayu-hero-sw.jpg",
+      heroCaption: "Plate 01 — Foggy Morning Street Perspective & Kampung Sekayu Context (Jl. Sekayu Raya · Semarang, 2026)",
+      metadata: [
+        { label: "Location", value: "Jl. Sekayu Raya, Semarang (±150 KK)" },
+        { label: "Typology", value: "Vertical Kampung · Mixed-Use" },
+        { label: "Approach", value: "Behavioral & Ecological-Bioclimatic" },
+        { label: "Tools", value: "SketchUp · AutoCAD · Nano Banana" }
+      ],
+      narratives: [
+        {
+          eyebrow: "01 / Context & Community Brief",
+          heading: "Preserving Sekayu’s social fabric and micro-economy vertically.",
+          body: "Field observation across Kampung Sekayu (±150 households, 20–50 years residency near historic Masjid Sekayu) revealed tight domestic spaces, narrow organic alleys, and active UMKM warungs & laundry livelihoods. Adopting Behavioral Architecture, wide ≥2 m gallery corridors replace traditional alleys while ≥20% communal floor area houses 4 folding-gate UMKM kiosks, cooperative, laundry (Lt. 2), and a timber Soko Guru Mushola, 3-step amphitheater, and skywalk (Lt. 5)."
+        },
+        {
+          eyebrow: "02 / Bioclimatic & Site Strategy",
+          heading: "Passive cooling, rainwater retention, and unobstructed ground access.",
+          body: "With existing green open space limited to ~25%, elevated micro-heat, and an irregular pentagonal plot restricting fire-truck maneuverability (8.2 × 4 m), the design splits into two breathable towers connected by an atrium void and skywalk. Curved terracotta fins and zig-zag rosters filter heat and street noise, a 6 m Ground Floor secures emergency access and shaded retail, and a 5-pergola Rooftop Garden restores greenery and absorbs stormwater."
+        }
+      ],
+      kpis: [
+        { value: "±150 KK", title: "Original Sekayu Residents", desc: "Zero displacement · UMKM & guyub culture preserved", accent: "#8C5A3C" },
+        { value: "~25% → RTH", title: "Bioclimatic Microclimate", desc: "Rooftop 5 pergolas, curved fins & rainwater retention", accent: "#5E7153" },
+        { value: "≥20% · ≥2 m", title: "Behavioral Social Spine", desc: "Wide gallery corridors, amphitheater & Lt. 5 Skywalk", accent: "#8C5A3C" },
+        { value: "GF 6.0 m", title: "Site & Emergency Access", desc: "Fire-truck clearance, organized parking & shingle canopy", accent: "#24201D" }
+      ],
+      zoningDiagram: {
+        eyebrow: "03 / Spatial Program & Stacking",
+        heading: "3D Vertical Zoning Axonometric",
+        meta: "8 Floors + Rooftop Garden · Generated from 3D BIM/SKP",
+        src: "./assets/images/sekayu-zoning-3d.png",
+        caption: "3D Exploded Vertical Zoning Axonometric — Kampung Vertikal Sekayu (8 Floors + Rooftop Garden)",
+        layers: [
+          { title: "05 · Rooftop Garden", desc: "5 Curved Pergolas · Green Core Roofs · Rainwater Retention", color: "#5E7153" },
+          { title: "04 · Lt. 6–8 Typical Housing", desc: "Cross-Ventilated Residential Units & ≥2 m Social Corridors", color: "#6A6057" },
+          { title: "03 · Lt. 5 Communal & Culture", desc: "Mushola Soko Guru Masjid Sekayu · 3-Step Amphitheater · Skywalk", color: "#8C5A3C" },
+          { title: "02 · Lt. 2 Micro-Economy", desc: "4 UMKM Folding-Gate Kiosks · Cooperative · Communal Laundry", color: "#C48438" },
+          { title: "01 · Ground Floor (6.0 m)", desc: "Emergency Fire Access · Organized Parking · Shingle Canopy Retail", color: "#24201D" }
+        ]
+      },
+      platesHeader: {
+        eyebrow: "04 / Atmospheric Visualization",
+        heading: "Exterior Fog & Golden-Hour Interiors",
+        meta: "06 Selected Plates · Exterior & Interior"
+      },
+      plates: [
+        { src: "./assets/images/sekayu-ext-se-canopy.jpg", caption: "Plate 02 — Curved Shingle Entrance Canopy & Terracotta Fins (Foggy Morning)" },
+        { src: "./assets/images/sekayu-ext-aerial-sw.jpg", caption: "Plate 03 — Aerial Massing within Historic Kampung Sekayu Fabric" },
+        { src: "./assets/images/sekayu-int-mushola.jpg", caption: "Plate 04 — Mushola Masjid Sekayu · Timber Soko Guru (Lt. 5 · Golden Hour)" },
+        { src: "./assets/images/sekayu-int-ampiteater.jpg", caption: "Plate 05 — 3-Step Wooden Amphitheater & Terracotta Roster (Lt. 5)" },
+        { src: "./assets/images/sekayu-int-retail.jpg", caption: "Plate 06 — UMKM Folding-Gate Corridor & Atrium Void (Lt. 2)" },
+        { src: "./assets/images/sekayu-int-rooftop.jpg", caption: "Plate 07 — Rooftop Garden & Curved Terracotta Pergolas (Golden Hour)" }
+      ]
     }
   ]
 };
@@ -115,19 +172,27 @@ function renderHomeWorks() {
   `;
 
   const moreEl = document.getElementById("more-projects");
-  moreEl.innerHTML = others.map(p => `
-    <article class="work-card">
-      <div class="work-card-thumb">
-        ${p.homeImage ? `<img src="${p.homeImage}" alt="${p.title}" />` : `<span>In Progress · Archive Slot ${p.index}</span>`}
-      </div>
-      <div class="work-card-meta">
-        <span>${p.index} / ${p.category}</span>
-        <span>${p.year}</span>
-      </div>
-      <h3>${p.title}</h3>
-      <p>${p.summary}</p>
-    </article>
-  `).join("");
+  moreEl.innerHTML = others.map(p => {
+    const isClickable = p.status !== "upcoming" && p.heroImage;
+    return `
+      <article class="work-card ${isClickable ? "work-card-clickable" : ""}">
+        <div class="work-card-thumb">
+          ${p.homeImage
+            ? (isClickable
+                ? `<button class="plate-trigger" data-open-project="${p.slug}" aria-label="Open ${p.shortTitle || p.title} case study"><img src="${p.homeImage}" alt="${p.title}" /></button>`
+                : `<img src="${p.homeImage}" alt="${p.title}" />`)
+            : `<span>In Progress · Archive Slot ${p.index}</span>`}
+        </div>
+        <div class="work-card-meta">
+          <span>${p.index} / ${p.category}</span>
+          <span>${p.year}</span>
+        </div>
+        <h3>${p.title}</h3>
+        <p>${p.summary}</p>
+        ${isClickable ? `<button class="editorial-link work-card-cta" data-open-project="${p.slug}">Read Case Study <span aria-hidden="true">&rarr;</span></button>` : ""}
+      </article>
+    `;
+  }).join("");
 }
 
 function openCaseStudy(slug) {
@@ -142,9 +207,10 @@ function openCaseStudy(slug) {
         <p class="case-subtitle">${p.subtitle || p.summary}</p>
 
         <figure class="case-hero-img" style="margin:0;">
-          <button class="plate-trigger" data-lightbox-src="${p.heroImage}" data-lightbox-caption="${p.shortTitle} — Primary Elevation">
-            <img src="${p.heroImage}" alt="${p.title} Elevation" />
+          <button class="plate-trigger" data-lightbox-src="${p.heroImage}" data-lightbox-caption="${p.heroCaption || (p.shortTitle + " — Primary Elevation")}">
+            <img src="${p.heroImage}" alt="${p.title}" />
           </button>
+          ${p.heroCaption ? `<figcaption class="plate-caption"><span>${p.heroCaption}</span></figcaption>` : ""}
         </figure>
 
         <div class="meta-strip">
@@ -165,6 +231,63 @@ function openCaseStudy(slug) {
             </div>
           `).join("")}
         </div>
+
+        ${p.kpis && p.kpis.length ? `
+          <div class="kpi-strip">
+            ${p.kpis.map(k => `
+              <div class="kpi-card">
+                <span class="kpi-accent" style="background:${k.accent || "var(--accent-terracotta)"};"></span>
+                <div class="kpi-value">${k.value}</div>
+                <div class="kpi-title">${k.title}</div>
+                <p class="kpi-desc">${k.desc}</p>
+              </div>
+            `).join("")}
+          </div>
+        ` : ""}
+      </div>
+
+      ${p.zoningDiagram ? `
+        <section class="zoning-band">
+          <div class="container">
+            <div class="zoning-head">
+              <div>
+                <p class="eyebrow">${p.zoningDiagram.eyebrow}</p>
+                <h2>${p.zoningDiagram.heading}</h2>
+              </div>
+              <p class="section-meta">${p.zoningDiagram.meta}</p>
+            </div>
+            <div class="zoning-grid">
+              <figure class="zoning-figure">
+                <button class="plate-trigger" data-lightbox-src="${p.zoningDiagram.src}" data-lightbox-caption="${p.zoningDiagram.caption}">
+                  <img src="${p.zoningDiagram.src}" alt="${p.zoningDiagram.caption}" />
+                </button>
+              </figure>
+              <div class="zoning-legend">
+                ${(p.zoningDiagram.layers || []).map(l => `
+                  <div class="zoning-layer-card">
+                    <div class="zoning-layer-head">
+                      <span class="zoning-dot" style="background:${l.color};"></span>
+                      <span class="zoning-layer-title">${l.title}</span>
+                    </div>
+                    <p>${l.desc}</p>
+                  </div>
+                `).join("")}
+              </div>
+            </div>
+          </div>
+        </section>
+      ` : ""}
+
+      <div class="container">
+        ${p.platesHeader ? `
+          <div class="plates-head">
+            <div>
+              <p class="eyebrow">${p.platesHeader.eyebrow}</p>
+              <h2>${p.platesHeader.heading}</h2>
+            </div>
+            <p class="section-meta">${p.platesHeader.meta}</p>
+          </div>
+        ` : ""}
 
         <div class="plates-grid">
           ${(p.plates || []).map(pl => `
