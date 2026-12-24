@@ -86,7 +86,7 @@ const FALLBACK_DATA = {
         eyebrow: "03 / Spatial Program & Massing Transformation",
         heading: "Exploded Vertical Zoning & 3-Stage Massing",
         meta: "Site 2,629 m² · KDB 60% · KLB 1.2 · KDH 30% · 2 Floors",
-        src: "./assets/images/pasar-jerakah-zoning-massing.svg",
+        src: "./assets/images/pasar-jerakah-zoning-3d.png",
         caption: "Exploded Vertical Zoning & Massing Transformation (Base Mass → Subtract → Leveling) — Pasar Jerakah, Semarang Barat",
         layers: [
           { title: "04 · Massing Transformation", desc: "Base Mass (grid efficiency) → Subtract (terraces & atrium void) → Leveling (2-story Batik Kawung facade)", color: "#24201D" },
