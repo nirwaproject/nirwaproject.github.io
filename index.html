@@ -8,110 +8,146 @@
   <meta name="description" content="Nirwa Space — Architecture &amp; Spatial Design Studio exploring tropical passive design, craft, and quiet proportions in Indonesia." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="./styles.css" />
 </head>
 <body>
-  <!-- Sticky Minimal Monograph Header -->
-  <header class="site-header">
+  <!-- Subtle Top Reading Progress Hairline -->
+  <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
+
+  <!-- Minimalist Sticky Header -->
+  <header class="site-header" id="site-header">
     <div class="container header-inner">
-      <div class="brand-group">
-        <a href="#home" class="brand" id="brand-link">
-          <img src="./assets/brand/nirwa-space-icon.png" alt="Nirwa Space Mascot" class="brand-mark" />
-          <span>Nirwa Space</span>
-        </a>
-        <span class="brand-divider" aria-hidden="true"></span>
-        <span class="brand-descriptor">Architecture &amp; Spatial Design</span>
-      </div>
-      <div class="header-meta" aria-hidden="true">Indonesia &middot; Archive 2026</div>
+      <a href="#home" class="brand" id="brand-link" aria-label="Nirwa Space Home">
+        <img src="./assets/brand/nirwa-space-icon.png" alt="Nirwa Space Mascot" class="brand-mark" />
+        <span class="brand-name">Nirwa Space</span>
+      </a>
+
       <nav class="nav-links" aria-label="Primary">
-        <a href="#works" class="nav-link active" data-nav="works">Selected Works</a>
-        <a href="#about" class="nav-link" data-nav="about">About</a>
+        <a href="#works" class="nav-link active" data-nav="works">Works</a>
+        <a href="#about" class="nav-link" data-nav="about">Studio</a>
         <a href="#contact" class="nav-link" data-nav="contact">Contact</a>
-        <a href="https://www.instagram.com/nirwa.space?gwpx=MTlhZWNqeHBwYjNqYQ==" target="_blank" rel="noopener noreferrer" class="nav-link nav-ig">Instagram &#8599;</a>
+        <a href="https://www.instagram.com/nirwa.space?gwpx=MTlhZWNqeHBwYjNqYQ==" target="_blank" rel="noopener noreferrer" class="nav-pill">Instagram <span aria-hidden="true">&#8599;</span></a>
       </nav>
     </div>
   </header>
 
   <!-- HOME VIEW -->
-  <main id="home-view">
-    <!-- Hero Monograph Spread -->
-    <section class="hero section" id="home">
-      <div class="container hero-grid">
-        <figure class="hero-plate">
-          <button class="plate-trigger" data-lightbox-src="./assets/images/rumah-nusantara-hero.jpg" data-lightbox-caption="Plate 01 — Rumah Nusantara, BTN Housing Competition (Indonesia · 2025)" aria-label="Zoom Hero Render">
-            <img src="./assets/images/rumah-nusantara-hero.jpg" alt="Rumah Nusantara — Golden Hour Street Perspective by Nirwa Space" />
-          </button>
-          <figcaption class="plate-caption">
-            <span>Plate 01 — Rumah Nusantara, BTN Housing Competition</span>
-            <span>Indonesia · 2025</span>
-          </figcaption>
-        </figure>
+  <main id="home-view" class="view-enter">
+    <!-- Minimal Editorial Hero with Interactive Plate Switcher -->
+    <section class="hero" id="home">
+      <div class="container">
+        <div class="hero-grid">
+          <div class="hero-copy">
+            <p class="eyebrow reveal">Indonesia &middot; Architecture &amp; Spatial Design</p>
+            <h1 class="reveal reveal-delay-1">
+              Quiet architecture shaped by <em>tropical light</em> and honest craft.
+            </h1>
+            <p class="lead reveal reveal-delay-2">
+              Selected public markets, vertical kampungs, and passive tropical dwellings by
+              <strong>Nirwa Space</strong>.
+            </p>
+            <div class="hero-actions reveal reveal-delay-3">
+              <a href="#works" class="btn-primary">
+                <span>Explore Works</span>
+                <span class="btn-arrow" aria-hidden="true">&rarr;</span>
+              </a>
+              <button class="editorial-link" id="hero-open-active" data-open-project="modern-market">
+                View Active Plate <span aria-hidden="true">&#8599;</span>
+              </button>
+            </div>
 
-        <div class="hero-copy">
-          <p class="eyebrow">Architectural Portfolio</p>
-          <h1>Architecture shaped by tropical light, craft, and quiet warmth.</h1>
-          <p class="lead">
-            Selected residential works, competition studies, and spatial narratives by
-            <strong>Nirwa Space</strong> — exploring climate-responsive living in Indonesia.
-          </p>
-          <a href="#works" class="editorial-link">Explore Selected Works <span aria-hidden="true">&rarr;</span></a>
+            <!-- Ultra-Minimal Interactive Project Index Switcher -->
+            <div class="hero-switcher reveal reveal-delay-4" id="hero-switcher" role="tablist" aria-label="Preview featured projects">
+              <!-- Populated dynamically by app.js -->
+            </div>
+          </div>
+
+          <figure class="hero-plate reveal reveal-delay-2">
+            <button class="plate-trigger hero-trigger" id="hero-plate-trigger"
+              data-lightbox-src="./assets/images/pasar-jerakah-hero.jpg"
+              data-lightbox-caption="Plate 01 — Pasar Jerakah, Modern Tropical Market (Semarang · 2026)"
+              aria-label="Inspect featured architectural render">
+              <img id="hero-plate-img" src="./assets/images/pasar-jerakah-hero.jpg" alt="Pasar Jerakah — Modern Tropical Market by Nirwa Space" />
+              <span class="hover-badge" aria-hidden="true">Inspect Plate &#8599;</span>
+            </button>
+            <figcaption class="plate-caption">
+              <span id="hero-plate-title">02 — Pasar Jerakah, Modern Tropical Market</span>
+              <span id="hero-plate-year">Semarang &middot; 2026</span>
+            </figcaption>
+          </figure>
         </div>
       </div>
     </section>
 
     <!-- Selected Works -->
-    <section class="works section" id="works">
+    <section class="works" id="works">
       <div class="container">
         <div class="rule"></div>
-        <div class="section-head">
+        <div class="section-head reveal">
           <div>
             <p class="eyebrow">Curated Archive</p>
             <h2>Selected Works</h2>
           </div>
-          <p class="section-meta" id="works-count">02 Published · Modular Archive</p>
+          <div class="works-controls">
+            <div class="filter-tabs" id="filter-tabs" role="tablist" aria-label="Filter projects by category">
+              <button class="filter-tab active" data-filter="all" role="tab" aria-selected="true">All</button>
+              <button class="filter-tab" data-filter="public" role="tab" aria-selected="false">Public</button>
+              <button class="filter-tab" data-filter="housing" role="tab" aria-selected="false">Housing</button>
+            </div>
+            <p class="section-meta" id="works-count">03 Published</p>
+          </div>
         </div>
 
-        <!-- Featured Project (Rendered dynamically) -->
+        <!-- Featured Project Spread -->
         <div id="featured-project"></div>
 
-        <!-- Upcoming / Additional Works Grid (Rendered dynamically) -->
+        <!-- Editorial Archive Grid -->
         <div class="works-grid" id="more-projects"></div>
       </div>
     </section>
 
-    <!-- About & Capabilities -->
+    <!-- About & Studio Philosophy -->
     <section class="about-band" id="about">
       <div class="container about-grid">
-        <div class="about-bio">
-          <p class="eyebrow">About</p>
-          <h2>Designing grounded spaces for tropical living.</h2>
+        <div class="about-bio reveal">
+          <p class="eyebrow">Studio</p>
+          <h2>Designing grounded spaces for <em>tropical living</em>.</h2>
           <p>
-            <strong>Nirwa Space</strong> is an independent architecture and spatial design studio
-            rooted in balance and duality — light and shadow, inside and outside, local craft and
-            contemporary clarity. Our work bridges technical CAD discipline with warm editorial
-            storytelling.
+            <strong>Nirwa Space</strong> is an independent architecture and spatial design practice
+            rooted in quiet proportions — balancing light and shadow, inside and outside, local craft
+            and contemporary clarity. Every project bridges technical CAD discipline with atmospheric
+            spatial storytelling.
           </p>
           <figure class="studio-mascot-stamp">
-            <img src="./assets/brand/nirwa-space-overtime.png" alt="Nirwa Space Late-Night Studio Mascot" />
+            <img src="./assets/brand/nirwa-space-overtime.png" alt="Nirwa Space Late-Night Studio Mascot" loading="lazy" />
             <figcaption>Late-night studio companion &middot; Nirwa Space</figcaption>
           </figure>
         </div>
 
-        <div class="about-disciplines">
-          <p class="eyebrow">Disciplines &amp; Tools</p>
+        <div class="about-disciplines reveal reveal-delay-2">
+          <p class="eyebrow">Practice &amp; Craft</p>
           <div class="discipline-list">
             <div class="discipline-item">
-              <h3>Architecture &amp; Spatial Planning</h3>
-              <p>Residential Design · Tropical Passive Cooling · Spatial Programming</p>
+              <span class="discipline-num">01</span>
+              <div>
+                <h3>Architecture &amp; Spatial Planning</h3>
+                <p>Public Markets · Vertical Housing · Tropical Passive Cooling &amp; Programming</p>
+              </div>
             </div>
             <div class="discipline-item">
-              <h3>3D Modeling &amp; Technical CAD</h3>
-              <p>SketchUp · AutoCAD · Preliminary Structural &amp; Cost Coordination</p>
+              <span class="discipline-num">02</span>
+              <div>
+                <h3>3D Modeling &amp; Technical CAD</h3>
+                <p>SketchUp · AutoCAD Working Drawings · Structural &amp; Site Coordination</p>
+              </div>
             </div>
             <div class="discipline-item">
-              <h3>Visualization &amp; Presentation</h3>
-              <p>Enscape Rendering · Atmospheric Visualization · Figma · Editorial Diagrams</p>
+              <span class="discipline-num">03</span>
+              <div>
+                <h3>Visualization &amp; Editorial Diagrams</h3>
+                <p>Atmospheric Rendering · Exploded 3D Axonometrics · Figma &amp; Monograph Design</p>
+              </div>
             </div>
           </div>
         </div>
@@ -122,27 +158,30 @@
   <!-- CASE STUDY VIEW (Dynamic) -->
   <main id="case-study-view" class="hidden" aria-live="polite"></main>
 
-  <!-- Footer / Contact -->
+  <!-- Minimalist Footer -->
   <footer class="site-footer" id="contact">
     <div class="container footer-inner">
       <div class="footer-left">
         <p class="eyebrow">Inquiries &amp; Collaborations</p>
-        <h2>Let’s build something thoughtful.</h2>
-        <a href="https://www.instagram.com/nirwa.space?gwpx=MTlhZWNqeHBwYjNqYQ==" target="_blank" rel="noopener noreferrer" class="email-link">@nirwa.space</a>
+        <h2>Let’s build something <em>thoughtful</em>.</h2>
+        <a href="https://www.instagram.com/nirwa.space?gwpx=MTlhZWNqeHBwYjNqYQ==" target="_blank" rel="noopener noreferrer" class="email-link">@nirwa.space &#8599;</a>
       </div>
       <div class="footer-right">
         <div class="social-links">
-          <a href="https://www.instagram.com/nirwa.space?gwpx=MTlhZWNqeHBwYjNqYQ==" target="_blank" rel="noopener noreferrer">Instagram (@nirwa.space)</a>
+          <a href="https://www.instagram.com/nirwa.space?gwpx=MTlhZWNqeHBwYjNqYQ==" target="_blank" rel="noopener noreferrer">Instagram</a>
           <span class="dot">&middot;</span>
-          <a href="#works">Selected Works</a>
+          <a href="#works">Works</a>
+          <span class="dot">&middot;</span>
+          <button type="button" class="top-link" id="back-to-top">Top &uarr;</button>
         </div>
-        <p class="copyright">&copy; 2025 Nirwa Space — All Rights Reserved</p>
+        <p class="copyright">&copy; 2026 Nirwa Space — All Rights Reserved</p>
       </div>
     </div>
   </footer>
 
   <!-- Fullscreen Image Lightbox -->
   <div id="lightbox" class="lightbox hidden" role="dialog" aria-modal="true" aria-label="Image viewer">
+    <div class="lightbox-counter" id="lightbox-counter">01 / 01</div>
     <button class="lightbox-close" id="lightbox-close" aria-label="Close image viewer">&times;</button>
     <button class="lightbox-nav prev" id="lightbox-prev" aria-label="Previous image">&lsaquo;</button>
     <figure class="lightbox-figure">

@@ -1,5 +1,5 @@
-// Nirwa Space — Warm Monograph Portfolio App
-// Reads data/projects.json (with inline fallback for direct file:// previews)
+// Nirwa Space — Minimalist Architectural Monograph App
+// Smooth 60fps scroll choreography, interactive hero switcher, category filtering & lightbox
 
 const FALLBACK_DATA = {
   studio: "Nirwa Space",
@@ -179,65 +179,191 @@ const FALLBACK_DATA = {
 };
 
 let projects = [];
+let activeFilter = "all";
 let lightboxItems = [];
 let lightboxIndex = 0;
+let revealObserver = null;
 
 const homeView = document.getElementById("home-view");
 const caseStudyView = document.getElementById("case-study-view");
-const header = document.querySelector(".site-header");
+const header = document.getElementById("site-header");
+const progressBar = document.getElementById("scroll-progress");
+
+// Smooth rAF scroll progress + header scrolled state
+let scrollTicking = false;
+function updateScrollUI() {
+  const y = window.scrollY;
+  header.classList.toggle("scrolled", y > 16);
+  const docH = document.documentElement.scrollHeight - window.innerHeight;
+  const pct = docH > 0 ? Math.min(1, Math.max(0, y / docH)) : 0;
+  progressBar.style.transform = `scaleX(${pct})`;
+  scrollTicking = false;
+}
 
 window.addEventListener("scroll", () => {
-  header.classList.toggle("scrolled", window.scrollY > 12);
-});
-
-async function loadProjects() {
-  try {
-    const res = await fetch("./data/projects.json");
-    if (!res.ok) throw new Error("fetch failed");
-    const data = await res.json();
-    projects = data.projects || FALLBACK_DATA.projects;
-  } catch {
-    projects = FALLBACK_DATA.projects;
+  if (!scrollTicking) {
+    scrollTicking = true;
+    window.requestAnimationFrame(updateScrollUI);
   }
-  renderHomeWorks();
-  handleRoute();
+}, { passive: true });
+
+// GPU-composited IntersectionObserver reveal system (with zero stuck-invisible guarantee)
+function initRevealObserver(scope = document) {
+  const nodes = scope.querySelectorAll(".reveal:not(.is-visible)");
+  if (!nodes.length) return;
+
+  const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (prefersReduced || !("IntersectionObserver" in window)) {
+    nodes.forEach(n => n.classList.add("is-visible"));
+    return;
+  }
+
+  if (!revealObserver) {
+    revealObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("is-visible");
+          revealObserver.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.08, rootMargin: "0px 0px -30px 0px" });
+  }
+
+  nodes.forEach(n => revealObserver.observe(n));
+}
+
+function getCategoryGroup(p) {
+  const c = (p.category || "").toLowerCase();
+  if (c.includes("public") || c.includes("commercial") || c.includes("market")) return "public";
+  return "housing";
+}
+
+function renderHeroSwitcher() {
+  const switcher = document.getElementById("hero-switcher");
+  if (!switcher || !projects.length) return;
+
+  // Default highlight Pasar Jerakah (newest 02) or first project
+  const defaultIdx = Math.max(0, projects.findIndex(p => p.slug === "modern-market"));
+
+  switcher.innerHTML = projects.map((p, idx) => `
+    <button type="button"
+      class="switcher-item ${idx === defaultIdx ? "active" : ""}"
+      data-switch-index="${idx}"
+      role="tab"
+      aria-selected="${idx === defaultIdx ? "true" : "false"}">
+      <span class="switcher-left">
+        <span class="switcher-idx">${p.index}</span>
+        <span class="switcher-title">${p.shortTitle || p.title}</span>
+      </span>
+      <span class="switcher-tag">${p.year}</span>
+    </button>
+  `).join("");
+
+  const applyHeroProject = (idx) => {
+    const p = projects[idx];
+    if (!p) return;
+    const img = document.getElementById("hero-plate-img");
+    const trig = document.getElementById("hero-plate-trigger");
+    const capTitle = document.getElementById("hero-plate-title");
+    const capYear = document.getElementById("hero-plate-year");
+    const openBtn = document.getElementById("hero-open-active");
+
+    switcher.querySelectorAll(".switcher-item").forEach((btn, i) => {
+      btn.classList.toggle("active", i === idx);
+      btn.setAttribute("aria-selected", i === idx ? "true" : "false");
+    });
+
+    const newSrc = p.heroImage || p.homeImage;
+    const newCap = p.heroCaption || `${p.shortTitle || p.title} — ${p.category}`;
+    if (img && img.getAttribute("src") !== newSrc) {
+      img.classList.add("is-swapping");
+      setTimeout(() => {
+        img.src = newSrc;
+        img.alt = p.title;
+        img.classList.remove("is-swapping");
+      }, 150);
+    }
+    if (trig) {
+      trig.dataset.lightboxSrc = newSrc;
+      trig.dataset.lightboxCaption = newCap;
+    }
+    if (capTitle) capTitle.textContent = `${p.index} — ${p.shortTitle || p.title}`;
+    if (capYear) capYear.textContent = `${p.category.split("·")[0].trim()} · ${p.year}`;
+    if (openBtn) openBtn.dataset.openProject = p.slug;
+  };
+
+  applyHeroProject(defaultIdx);
+
+  switcher.querySelectorAll(".switcher-item").forEach(btn => {
+    const idx = Number(btn.dataset.switchIndex);
+    btn.addEventListener("mouseenter", () => applyHeroProject(idx));
+    btn.addEventListener("focus", () => applyHeroProject(idx));
+    btn.addEventListener("click", () => {
+      const p = projects[idx];
+      if (p) window.location.hash = `#project/${p.slug}`;
+    });
+  });
 }
 
 function renderHomeWorks() {
-  const featured = projects.find(p => p.status === "featured") || projects[0];
-  const others = projects.filter(p => p.slug !== featured.slug);
+  const filtered = activeFilter === "all"
+    ? projects
+    : projects.filter(p => getCategoryGroup(p) === activeFilter);
+
+  const countEl = document.getElementById("works-count");
+  if (countEl) {
+    const num = String(filtered.length).padStart(2, "0");
+    countEl.textContent = `${num} Published`;
+  }
 
   const featuredEl = document.getElementById("featured-project");
+  const moreEl = document.getElementById("more-projects");
+
+  if (!filtered.length) {
+    featuredEl.innerHTML = "";
+    moreEl.innerHTML = "";
+    return;
+  }
+
+  // Highlight Pasar Jerakah when viewing all, or first matching project
+  const featured = activeFilter === "all"
+    ? (filtered.find(p => p.slug === "modern-market") || filtered[0])
+    : filtered[0];
+  const others = filtered.filter(p => p.slug !== featured.slug);
+
   featuredEl.innerHTML = `
-    <article class="featured-spread">
-      <div class="featured-text">
-        <p class="eyebrow">Selected Work ${featured.index} · ${featured.category}</p>
-        <h3>${featured.title}</h3>
-        <p class="summary">${featured.summary}</p>
-        <p class="specs">${featured.specs}</p>
-        <button class="editorial-link" data-open-project="${featured.slug}">
-          Read Case Study <span aria-hidden="true">&rarr;</span>
+    <article class="featured-spread reveal">
+      <div class="featured-media">
+        <button class="plate-trigger" data-open-project="${featured.slug}" aria-label="Open ${featured.shortTitle || featured.title} case study">
+          <img src="${featured.homeImage || featured.heroImage}" alt="${featured.title}" />
+          <span class="hover-badge" aria-hidden="true">Read Case Study &rarr;</span>
         </button>
       </div>
-      <div class="featured-media">
-        <button class="plate-trigger" data-open-project="${featured.slug}" aria-label="Open ${featured.shortTitle} case study">
-          <img src="${featured.homeImage}" alt="${featured.title}" />
+      <div class="featured-text">
+        <p class="eyebrow">Work ${featured.index} &middot; ${featured.category}</p>
+        <h3>${featured.title}</h3>
+        <p class="summary">${featured.summary}</p>
+        <p class="specs">${featured.specs || ""}</p>
+        <button class="editorial-link" data-open-project="${featured.slug}">
+          Read Case Study <span aria-hidden="true">&rarr;</span>
         </button>
       </div>
     </article>
   `;
 
-  const moreEl = document.getElementById("more-projects");
-  moreEl.innerHTML = others.map(p => {
-    const isClickable = p.status !== "upcoming" && p.heroImage;
+  moreEl.innerHTML = others.map((p, i) => {
+    const isClickable = p.status !== "upcoming" && (p.heroImage || p.homeImage);
     return `
-      <article class="work-card ${isClickable ? "work-card-clickable" : ""}">
+      <article class="work-card reveal reveal-delay-${(i % 2) + 1}">
         <div class="work-card-thumb">
           ${p.homeImage
             ? (isClickable
-                ? `<button class="plate-trigger" data-open-project="${p.slug}" aria-label="Open ${p.shortTitle || p.title} case study"><img src="${p.homeImage}" alt="${p.title}" /></button>`
-                : `<img src="${p.homeImage}" alt="${p.title}" />`)
-            : `<span>In Progress · Archive Slot ${p.index}</span>`}
+                ? `<button class="plate-trigger" data-open-project="${p.slug}" aria-label="Open ${p.shortTitle || p.title} case study">
+                     <img src="${p.homeImage}" alt="${p.title}" loading="lazy" />
+                     <span class="hover-badge" aria-hidden="true">View Project &rarr;</span>
+                   </button>`
+                : `<img src="${p.homeImage}" alt="${p.title}" loading="lazy" />`)
+            : `<span>Archive Slot ${p.index}</span>`}
         </div>
         <div class="work-card-meta">
           <span>${p.index} / ${p.category}</span>
@@ -249,27 +375,33 @@ function renderHomeWorks() {
       </article>
     `;
   }).join("");
+
+  initRevealObserver(document.getElementById("works"));
 }
 
 function openCaseStudy(slug) {
-  const p = projects.find(item => item.slug === slug);
-  if (!p) return showHome();
+  const idx = projects.findIndex(item => item.slug === slug);
+  if (idx < 0) return showHome();
+  const p = projects[idx];
+  const nextP = projects[(idx + 1) % projects.length];
 
   caseStudyView.innerHTML = `
-    <article class="case-study">
+    <article class="case-study view-enter">
       <div class="container">
         <button class="back-btn" id="back-home-btn">&larr; Back to Selected Works</button>
+        <p class="eyebrow">Project ${p.index} &middot; ${p.category} &middot; ${p.year}</p>
         <h1 class="case-title">${p.shortTitle || p.title}</h1>
         <p class="case-subtitle">${p.subtitle || p.summary}</p>
 
         <figure class="case-hero-img" style="margin:0;">
-          <button class="plate-trigger" data-lightbox-src="${p.heroImage}" data-lightbox-caption="${p.heroCaption || (p.shortTitle + " — Primary Elevation")}">
+          <button class="plate-trigger" data-lightbox-src="${p.heroImage}" data-lightbox-caption="${p.heroCaption || (p.shortTitle + " — Primary View")}">
             <img src="${p.heroImage}" alt="${p.title}" />
+            <span class="hover-badge" aria-hidden="true">Zoom Plate &#8599;</span>
           </button>
           ${p.heroCaption ? `<figcaption class="plate-caption"><span>${p.heroCaption}</span></figcaption>` : ""}
         </figure>
 
-        <div class="meta-strip">
+        <div class="meta-strip reveal">
           ${(p.metadata || []).map(m => `
             <div class="meta-cell">
               <div class="meta-label">${m.label}</div>
@@ -279,8 +411,8 @@ function openCaseStudy(slug) {
         </div>
 
         <div class="narrative-grid">
-          ${(p.narratives || []).map(n => `
-            <div class="narrative-col">
+          ${(p.narratives || []).map((n, i) => `
+            <div class="narrative-col reveal reveal-delay-${i + 1}">
               <p class="eyebrow">${n.eyebrow}</p>
               <h3>${n.heading}</h3>
               <p>${n.body}</p>
@@ -290,8 +422,8 @@ function openCaseStudy(slug) {
 
         ${p.kpis && p.kpis.length ? `
           <div class="kpi-strip">
-            ${p.kpis.map(k => `
-              <div class="kpi-card">
+            ${p.kpis.map((k, i) => `
+              <div class="kpi-card reveal reveal-delay-${(i % 4) + 1}">
                 <span class="kpi-accent" style="background:${k.accent || "var(--accent-terracotta)"};"></span>
                 <div class="kpi-value">${k.value}</div>
                 <div class="kpi-title">${k.title}</div>
@@ -305,7 +437,7 @@ function openCaseStudy(slug) {
       ${p.zoningDiagram ? `
         <section class="zoning-band">
           <div class="container">
-            <div class="zoning-head">
+            <div class="zoning-head reveal">
               <div>
                 <p class="eyebrow">${p.zoningDiagram.eyebrow}</p>
                 <h2>${p.zoningDiagram.heading}</h2>
@@ -313,12 +445,13 @@ function openCaseStudy(slug) {
               <p class="section-meta">${p.zoningDiagram.meta}</p>
             </div>
             <div class="zoning-grid">
-              <figure class="zoning-figure">
+              <figure class="zoning-figure reveal">
                 <button class="plate-trigger" data-lightbox-src="${p.zoningDiagram.src}" data-lightbox-caption="${p.zoningDiagram.caption}">
-                  <img src="${p.zoningDiagram.src}" alt="${p.zoningDiagram.caption}" />
+                  <img src="${p.zoningDiagram.src}" alt="${p.zoningDiagram.caption}" loading="lazy" />
+                  <span class="hover-badge" aria-hidden="true">Zoom Diagram &#8599;</span>
                 </button>
               </figure>
-              <div class="zoning-legend">
+              <div class="zoning-legend reveal reveal-delay-2">
                 ${(p.zoningDiagram.layers || []).map(l => `
                   <div class="zoning-layer-card">
                     <div class="zoning-layer-head">
@@ -336,7 +469,7 @@ function openCaseStudy(slug) {
 
       <div class="container">
         ${p.platesHeader ? `
-          <div class="plates-head">
+          <div class="plates-head reveal">
             <div>
               <p class="eyebrow">${p.platesHeader.eyebrow}</p>
               <h2>${p.platesHeader.heading}</h2>
@@ -346,15 +479,29 @@ function openCaseStudy(slug) {
         ` : ""}
 
         <div class="plates-grid">
-          ${(p.plates || []).map(pl => `
-            <figure class="plate-card">
+          ${(p.plates || []).map((pl, i) => `
+            <figure class="plate-card reveal reveal-delay-${(i % 2) + 1}">
               <button class="plate-trigger" data-lightbox-src="${pl.src}" data-lightbox-caption="${pl.caption}">
                 <img src="${pl.src}" alt="${pl.caption}" loading="lazy" />
+                <span class="hover-badge" aria-hidden="true">Zoom &#8599;</span>
               </button>
               <figcaption class="plate-caption"><span>${pl.caption}</span></figcaption>
             </figure>
           `).join("")}
         </div>
+
+        ${nextP && nextP.slug !== p.slug ? `
+          <div class="next-project-band reveal">
+            <div>
+              <p class="eyebrow">Next Case Study &middot; ${nextP.index}</p>
+              <button class="next-project-btn" data-open-project="${nextP.slug}">
+                <h3>${nextP.shortTitle || nextP.title}</h3>
+                <span class="next-project-arrow" aria-hidden="true">&rarr;</span>
+              </button>
+            </div>
+            <p class="section-meta">${nextP.category} &middot; ${nextP.year}</p>
+          </div>
+        ` : ""}
       </div>
     </article>
   `;
@@ -362,6 +509,8 @@ function openCaseStudy(slug) {
   homeView.classList.add("hidden");
   caseStudyView.classList.remove("hidden");
   window.scrollTo({ top: 0, behavior: "instant" });
+  updateScrollUI();
+  initRevealObserver(caseStudyView);
 
   document.getElementById("back-home-btn").addEventListener("click", () => {
     window.location.hash = "#works";
@@ -371,6 +520,8 @@ function openCaseStudy(slug) {
 function showHome(scrollTarget) {
   caseStudyView.classList.add("hidden");
   homeView.classList.remove("hidden");
+  initRevealObserver(homeView);
+  updateScrollUI();
   if (scrollTarget) {
     const el = document.querySelector(scrollTarget);
     if (el) el.scrollIntoView({ behavior: "smooth" });
@@ -392,10 +543,29 @@ function handleRoute() {
 
 window.addEventListener("hashchange", handleRoute);
 
+// Filter tabs logic
+document.getElementById("filter-tabs")?.addEventListener("click", (e) => {
+  const tab = e.target.closest(".filter-tab");
+  if (!tab) return;
+  activeFilter = tab.dataset.filter || "all";
+  document.querySelectorAll(".filter-tab").forEach(btn => {
+    const isAct = btn === tab;
+    btn.classList.toggle("active", isAct);
+    btn.setAttribute("aria-selected", isAct ? "true" : "false");
+  });
+  renderHomeWorks();
+});
+
+// Back to top button
+document.getElementById("back-to-top")?.addEventListener("click", () => {
+  window.scrollTo({ top: 0, behavior: "smooth" });
+});
+
 // Lightbox logic
 const lightbox = document.getElementById("lightbox");
 const lbImg = document.getElementById("lightbox-img");
 const lbCap = document.getElementById("lightbox-caption");
+const lbCount = document.getElementById("lightbox-counter");
 
 function openLightbox(src, caption) {
   const triggers = [...document.querySelectorAll("[data-lightbox-src]")].filter(el => el.offsetParent !== null);
@@ -412,6 +582,11 @@ function updateLightbox() {
   lbImg.src = item.src;
   lbImg.alt = item.caption;
   lbCap.textContent = item.caption;
+  if (lbCount) {
+    const cur = String(lightboxIndex + 1).padStart(2, "0");
+    const tot = String(lightboxItems.length).padStart(2, "0");
+    lbCount.textContent = `${cur} / ${tot}`;
+  }
 }
 
 function closeLightbox() {
@@ -450,5 +625,20 @@ document.addEventListener("click", (e) => {
     openLightbox(lbBtn.dataset.lightboxSrc, lbBtn.dataset.lightboxCaption);
   }
 });
+
+async function loadProjects() {
+  try {
+    const res = await fetch("./data/projects.json");
+    if (!res.ok) throw new Error("fetch failed");
+    const data = await res.json();
+    projects = data.projects || FALLBACK_DATA.projects;
+  } catch {
+    projects = FALLBACK_DATA.projects;
+  }
+  renderHeroSwitcher();
+  renderHomeWorks();
+  initRevealObserver(document);
+  handleRoute();
+}
 
 loadProjects();
