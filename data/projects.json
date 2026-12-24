@@ -62,11 +62,85 @@
     {
       "slug": "modern-market",
       "index": "02",
-      "status": "upcoming",
-      "category": "Public & Commercial · Upcoming",
-      "year": "2025",
-      "title": "Modern Market",
-      "summary": "A contemporary tropical market reimagining Indonesia’s traditional communal trading culture through shaded public plazas, natural cross-ventilation, and a clear structural rhythm."
+      "status": "published",
+      "category": "Public & Commercial · Studio 04",
+      "year": "2026",
+      "title": "Pasar Jerakah — Modern Tropical Market",
+      "shortTitle": "Pasar Jerakah",
+      "subtitle": "Revitalisasi Pasar Jerakah, Purwoyoso, Ngaliyan, Semarang Barat (Site 2,629 m² · KDB 60% · KLB 1.2 · KDH 30%) · Reimagining a congested Pantura–Ngaliyan junction market into a calm, luminous two-story tropical market rooted in Javanese Batik Kawung craft, separated visitor–logistics circulation, and natural cross-ventilation.",
+      "summary": "A 2,629 m² contemporary tropical public market at the Pantura–Ngaliyan junction in West Semarang (KDB 60%, KLB 1.2, KDH 30%) resolving drainage, traffic bottlenecks, and cramped aisles through a Batik Kawung facade, sunlit atrium, and clear two-story zoning.",
+      "specs": "Public Market · 2026 · 2,629 m² · KDB 60% · KLB 1.2 · KDH 30%",
+      "homeImage": "./assets/images/pasar-jerakah-hero.jpg",
+      "heroImage": "./assets/images/pasar-jerakah-hero.jpg",
+      "heroCaption": "Plate 01 — Foggy Morning Street Perspective & Batik Kawung Facade (Jl. Raya Walisongo – Simpang Ngaliyan · Site 2,629 m² · Semarang, 2026)",
+      "metadata": [
+        { "label": "Site Area", "value": "2,629 m² (Purwoyoso, Ngaliyan, Semarang)" },
+        { "label": "Regulation", "value": "KDB 60% · KLB 1.2 · KDH 30%" },
+        { "label": "Program", "value": "2-Story Market · Retail, Produce, Meat & Foodcourt" },
+        { "label": "Design Pillars", "value": "Batik Kawung · Adaptive Massing · Atrium Cooling" }
+      ],
+      "narratives": [
+        {
+          "eyebrow": "01 / Site Context & Existing Challenges",
+          "heading": "Resolving drainage, junction congestion, and cramped market aisles.",
+          "body": "Positioned directly at the busy Pantura national road and Ngaliyan collector junction in Purwoyoso, West Semarang (2,629 m² trapezoidal plot), the existing Pasar Jerakah faced three persistent urban issues: suboptimal drainage causing localized ponding around the perimeter, severe traffic bottlenecks from slowing vehicles along the junction, and inefficient interior stall layouts creating narrow alleys and unused dead corners. The revitalization reorganizes the entire plot within KDB 60%, KLB 1.2, and KDH 30% limits so commerce, pedestrians, and water infiltration coexist cleanly."
+        },
+        {
+          "eyebrow": "02 / Design Concepts, Massing & Circulation Strategy",
+          "heading": "Four design pillars shaping an adaptive, luminous market in Javanese Kawung craft.",
+          "body": "Guided by four core principles — Cultural Contextuality (a perforated teak Batik Kawung secondary skin celebrating Javanese heritage), Adaptive & Responsive planning for the asymmetrical trapezoidal site, Optimal Circulation cleanly separating shopper entries from service loading docks, and Natural Daylight & Ventilation — the massing evolves from an efficient gridded Base Mass through strategic Subtract cuts (shaded terraces and a central garden atrium) into a two-story Leveling volume topped by a welcoming public foodcourt."
+        }
+      ],
+      "kpis": [
+        { "value": "2,629 m²", "title": "Trapezoidal Junction Site", "desc": "Purwoyoso, Ngaliyan, Semarang · Pantura–Ngaliyan Corridor", "accent": "#8C5A3C" },
+        { "value": "60% · 1.2", "title": "KDB & KLB Regulations", "desc": "Disciplined modular market grid framed by shaded terraces", "accent": "#24201D" },
+        { "value": "30% KDH", "title": "Green & Drainage Target", "desc": "Permeable plazas, Indonesian shade trees & atrium pond", "accent": "#5E7153" },
+        { "value": "2 Floors", "title": "Separated Vertical Zoning", "desc": "Lt. 1 Baju, Snack, Sayur & Loading · Lt. 2 Daging & Foodcourt", "accent": "#C48438" }
+      ],
+      "zoningDiagram": {
+        "eyebrow": "03 / Spatial Program & Massing Transformation",
+        "heading": "Exploded Vertical Zoning & 3-Stage Massing",
+        "meta": "Site 2,629 m² · KDB 60% · KLB 1.2 · KDH 30% · 2 Floors",
+        "src": "./assets/images/pasar-jerakah-zoning-massing.svg",
+        "caption": "Exploded Vertical Zoning & Massing Transformation (Base Mass → Subtract → Leveling) — Pasar Jerakah, Semarang Barat",
+        "layers": [
+          { "title": "04 · Massing Transformation", "desc": "Base Mass (grid efficiency) → Subtract (terraces & atrium void) → Leveling (2-story Batik Kawung facade)", "color": "#24201D" },
+          { "title": "03 · Lantai 2 — Meat & Foodcourt", "desc": "Hygienic two-sided Los Daging / Basah zone paired with an open public Foodcourt behind the Kawung screen", "color": "#8C5A3C" },
+          { "title": "02 · Lantai 1 — Retail, Produce & Logistics", "desc": "Entrance fashion kiosks, traditional snacks, central Los Sayur around the garden atrium, and dedicated loading dock", "color": "#C48438" },
+          { "title": "01 · Area Tapak (KDB 60% · KDH 30%)", "desc": "Trapezoidal plot balancing buildable footprint, organized parking, stormwater infiltration, and shaded public walkways", "color": "#5E7153" }
+        ]
+      },
+      "platesHeader": {
+        "eyebrow": "04 / Atmospheric Visualization",
+        "heading": "Foggy Morning Exteriors & Sunlit Interiors",
+        "meta": "06 Selected Plates · Exterior & Interior"
+      },
+      "plates": [
+        {
+          "src": "./assets/images/pasar-jerakah-ext-entrance.jpg",
+          "caption": "Plate 02 — Shaded South Pedestrian Terrace & Cantilevered Canopy (Foggy Morning)"
+        },
+        {
+          "src": "./assets/images/pasar-jerakah-ext-west.jpg",
+          "caption": "Plate 03 — West Entrance & Louvered Glass Stairwell (Simpang Jerakah)"
+        },
+        {
+          "src": "./assets/images/pasar-jerakah-ext-east.jpg",
+          "caption": "Plate 04 — East Curved Batik Kawung Screen & Accessibility Ramp"
+        },
+        {
+          "src": "./assets/images/pasar-jerakah-int-atrium.jpg",
+          "caption": "Plate 05 — Central Atrium Garden Pond, Ketapang Tree & Los Sayur (Lt. 1)"
+        },
+        {
+          "src": "./assets/images/pasar-jerakah-int-corridor.jpg",
+          "caption": "Plate 06 — Sunlit Market Corridor: Fresh Produce & Jajanan Pasar (Lt. 1)"
+        },
+        {
+          "src": "./assets/images/pasar-jerakah-int-daging.jpg",
+          "caption": "Plate 07 — Clean Modern Two-Sided Butcher Corridor / Los Daging (Lt. 2)"
+        }
+      ]
     },
     {
       "slug": "vertical-kampung",

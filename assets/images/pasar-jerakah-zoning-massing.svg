@@ -1,0 +1,187 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 680" width="1120" height="680" fill="none">
+  <defs>
+    <style>
+      .eyebrow { font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif; font-size: 11px; font-weight: 600; letter-spacing: 2px; fill: #8C5A3C; text-transform: uppercase; }
+      .title { font-family: Georgia, 'Times New Roman', serif; font-size: 20px; font-weight: 400; fill: #24201D; }
+      .label { font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif; font-size: 12px; font-weight: 600; letter-spacing: 0.6px; fill: #24201D; }
+      .sub { font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif; font-size: 11px; font-weight: 400; fill: #6A6057; }
+      .tag { font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif; font-size: 10px; font-weight: 600; letter-spacing: 1px; fill: #FFFFFF; }
+    </style>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#8C5A3C"/>
+    </marker>
+  </defs>
+
+  <!-- Subtle architectural framing divider between Left (Vertical Zoning) and Right (Massing Transformation) -->
+  <line x1="595" y1="36" x2="595" y2="644" stroke="#D8D0C4" stroke-width="1" stroke-dasharray="4 4"/>
+
+  <!-- ===================================================================== -->
+  <!-- LEFT PANEL: EXPLODED 3-LAYER VERTICAL ZONING AXONOMETRIC              -->
+  <!-- ===================================================================== -->
+  <text x="28" y="34" class="eyebrow">A / EXPLODED VERTICAL ZONING</text>
+  <text x="28" y="60" class="title">Pasar Jerakah — 3-Layer Spatial Stack</text>
+
+  <!-- Vertical alignment guide dashed lines -->
+  <line x1="275" y1="138" x2="275" y2="540" stroke="#C8BFB2" stroke-width="1" stroke-dasharray="3 4"/>
+  <line x1="135" y1="210" x2="135" y2="590" stroke="#C8BFB2" stroke-width="1" stroke-dasharray="3 4"/>
+  <line x1="415" y1="210" x2="415" y2="590" stroke="#C8BFB2" stroke-width="1" stroke-dasharray="3 4"/>
+
+  <!-- LAYER 01: AREA TAPAK (Asymmetrical Trapezoidal Plot, KDB 60% / KDH 30%) -->
+  <g transform="translate(0, 0)">
+    <!-- Outer trapezoidal site plot (KDH 30% green & circulation) -->
+    <polygon points="275,456 462,538 308,636 88,546" fill="#DCE3D5" stroke="#5E7153" stroke-width="1.6"/>
+    <!-- Pantura - Ngaliyan Road Edge Indicator -->
+    <polygon points="88,546 308,636 290,652 70,560" fill="#CFC8BC" opacity="0.75"/>
+    <text x="112" y="602" class="sub" transform="rotate(22 112 602)">JL. RAYA WALISONGO (PANTURA)</text>
+    <!-- Buildable Footprint (KDB 60%) -->
+    <polygon points="275,484 405,542 292,604 160,545" fill="#EDE7DC" stroke="#8C5A3C" stroke-width="1.5" stroke-dasharray="5 3"/>
+    <!-- Green KDH strips -->
+    <polygon points="160,545 128,531 242,472 275,484" fill="#5E7153" opacity="0.28"/>
+    <polygon points="405,542 435,555 322,618 292,604" fill="#5E7153" opacity="0.28"/>
+    <!-- Callout -->
+    <line x1="432" y1="564" x2="476" y2="564" stroke="#5E7153" stroke-width="1.2"/>
+    <circle cx="432" cy="564" r="3" fill="#5E7153"/>
+    <text x="484" y="560" class="label">AREA TAPAK</text>
+    <text x="484" y="576" class="sub">2.629 m² · KDB 60%</text>
+    <text x="484" y="591" class="sub">KLB 1,2 · KDH 30%</text>
+  </g>
+
+  <!-- LAYER 02: LANTAI 1 (Area Dagang, Atrium, Loading Dock & Pengelola) -->
+  <g transform="translate(0, 0)">
+    <!-- Base slab thickness -->
+    <polygon points="148,386 292,452 292,464 148,398" fill="#C9C0B3" stroke="#24201D" stroke-width="1"/>
+    <polygon points="292,452 422,386 422,398 292,464" fill="#B5AA9B" stroke="#24201D" stroke-width="1"/>
+    <!-- Floor plate top -->
+    <polygon points="278,320 422,386 292,452 148,386" fill="#F5F0E7" stroke="#24201D" stroke-width="1.3"/>
+    <!-- Zona Area Dagang Utama (Sayur, Snack, Baju) — Sage Green -->
+    <polygon points="278,334 396,388 308,434 190,380" fill="#5E7153" opacity="0.82" stroke="#24201D" stroke-width="1"/>
+    <!-- Zona Loading Dock & Distribusi — Warm Ochre -->
+    <polygon points="190,380 278,334 252,322 162,368" fill="#C48438" opacity="0.9" stroke="#24201D" stroke-width="1"/>
+    <!-- Zona Entrance Kios Baju — Terracotta tint -->
+    <polygon points="308,434 396,388 412,396 324,442" fill="#8C5A3C" opacity="0.85" stroke="#24201D" stroke-width="1"/>
+    <!-- Central Atrium Taman & Kolam Void -->
+    <polygon points="282,366 322,384 294,398 254,380" fill="#7EA6A8" stroke="#24201D" stroke-width="1.2"/>
+    <circle cx="288" cy="382" r="8" fill="#4A6B44" opacity="0.85"/>
+    <!-- Callout -->
+    <line x1="416" y1="386" x2="476" y2="386" stroke="#C48438" stroke-width="1.2"/>
+    <circle cx="416" cy="386" r="3" fill="#C48438"/>
+    <text x="484" y="382" class="label">LANTAI 1</text>
+    <text x="484" y="398" class="sub">Baju, Snack &amp; Sayur</text>
+    <text x="484" y="413" class="sub">Atrium · Loading Dock</text>
+  </g>
+
+  <!-- LAYER 03: LANTAI 2 (Los Daging / Basah & Public Foodcourt + Layar Kawung) -->
+  <g transform="translate(0, 0)">
+    <!-- Base slab thickness -->
+    <polygon points="148,208 292,274 292,286 148,220" fill="#C9C0B3" stroke="#24201D" stroke-width="1"/>
+    <polygon points="292,274 422,208 422,220 292,286" fill="#B5AA9B" stroke="#24201D" stroke-width="1"/>
+    <!-- Floor plate top -->
+    <polygon points="278,142 422,208 292,274 148,208" fill="#F5F0E7" stroke="#24201D" stroke-width="1.3"/>
+    <!-- Zona Los Daging / Area Dagang Lt 2 — Sage Green -->
+    <polygon points="278,154 358,191 256,243 176,206" fill="#5E7153" opacity="0.82" stroke="#24201D" stroke-width="1"/>
+    <!-- Zona Public Foodcourt + Layar Kawung — Deep Terracotta -->
+    <polygon points="358,191 412,216 300,270 256,243" fill="#8C5A3C" opacity="0.92" stroke="#24201D" stroke-width="1"/>
+    <!-- Sloped Kawung Screen Ribbon -->
+    <polygon points="300,270 412,216 404,196 292,250" fill="#6B4229" opacity="0.92" stroke="#24201D" stroke-width="1"/>
+    <!-- Open Void above Atrium -->
+    <polygon points="282,188 322,206 294,220 254,202" fill="#F7F5F1" stroke="#24201D" stroke-width="1.2" stroke-dasharray="3 2"/>
+    <!-- Callout -->
+    <line x1="416" y1="208" x2="476" y2="208" stroke="#8C5A3C" stroke-width="1.2"/>
+    <circle cx="416" cy="208" r="3" fill="#8C5A3C"/>
+    <text x="484" y="204" class="label">LANTAI 2</text>
+    <text x="484" y="220" class="sub">Los Daging / Basah</text>
+    <text x="484" y="235" class="sub">Foodcourt &amp; Kawung</text>
+  </g>
+
+  <!-- Compact Legend Chips at bottom-left -->
+  <g transform="translate(28, 84)">
+    <rect x="0" y="0" width="12" height="12" rx="2" fill="#5E7153"/>
+    <text x="18" y="10" class="sub">Area Dagang</text>
+    <rect x="108" y="0" width="12" height="12" rx="2" fill="#C48438"/>
+    <text x="126" y="10" class="sub">Loading Dock</text>
+    <rect x="218" y="0" width="12" height="12" rx="2" fill="#8C5A3C"/>
+    <text x="236" y="10" class="sub">Foodcourt &amp; Kawung</text>
+    <rect x="366" y="0" width="12" height="12" rx="2" fill="#7EA6A8"/>
+    <text x="384" y="10" class="sub">Atrium Void</text>
+  </g>
+
+  <!-- ===================================================================== -->
+  <!-- RIGHT PANEL: 3-STAGE MASSING TRANSFORMATION                           -->
+  <!-- ===================================================================== -->
+  <text x="632" y="34" class="eyebrow">B / MASSING TRANSFORMATION</text>
+  <text x="632" y="60" class="title">Base Mass → Subtract → Leveling</text>
+
+  <!-- STEP 01: BASE MASS -->
+  <g transform="translate(632, 92)">
+    <rect x="0" y="0" width="460" height="162" rx="4" fill="#FBF9F5" stroke="#DDD5C9" stroke-width="1"/>
+    <!-- Isometric rectangular grid block -->
+    <polygon points="104,34 186,68 118,104 36,70" fill="#EAE3D7" stroke="#24201D" stroke-width="1.2"/>
+    <polygon points="36,70 118,104 118,136 36,102" fill="#D8CFC0" stroke="#24201D" stroke-width="1.2"/>
+    <polygon points="118,104 186,68 186,100 118,136" fill="#C4B9A7" stroke="#24201D" stroke-width="1.2"/>
+    <!-- Grid lines on roof -->
+    <line x1="70" y1="52" x2="152" y2="86" stroke="#9A8F80" stroke-width="0.8" stroke-dasharray="2 2"/>
+    <line x1="145" y1="51" x2="77" y2="87" stroke="#9A8F80" stroke-width="0.8" stroke-dasharray="2 2"/>
+    <!-- Text -->
+    <text x="218" y="42" class="eyebrow">01 / BASE MASS</text>
+    <text x="218" y="66" class="label">Efisiensi Grid Pasar</text>
+    <text x="218" y="88" class="sub">Massa awal berbentuk balok persegi</text>
+    <text x="218" y="104" class="sub">panjang sebagai pola paling efisien</text>
+    <text x="218" y="120" class="sub">untuk modul kios &amp; los berpola grid.</text>
+  </g>
+
+  <!-- Connector arrow 1->2 -->
+  <line x1="862" y1="254" x2="862" y2="278" stroke="#8C5A3C" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+  <!-- STEP 02: SUBTRACT -->
+  <g transform="translate(632, 282)">
+    <rect x="0" y="0" width="460" height="162" rx="4" fill="#FBF9F5" stroke="#DDD5C9" stroke-width="1"/>
+    <!-- Subtracted L/notched mass -->
+    <polygon points="104,34 186,68 134,96 106,84 86,94 36,70" fill="#EAE3D7" stroke="#24201D" stroke-width="1.2"/>
+    <polygon points="36,70 86,94 86,126 36,102" fill="#D8CFC0" stroke="#24201D" stroke-width="1.2"/>
+    <polygon points="86,94 106,84 106,116 86,126" fill="#B8AC9A" stroke="#24201D" stroke-width="1.2"/>
+    <polygon points="106,84 134,96 134,128 106,116" fill="#D8CFC0" stroke="#24201D" stroke-width="1.2"/>
+    <polygon points="134,96 186,68 186,100 134,128" fill="#C4B9A7" stroke="#24201D" stroke-width="1.2"/>
+    <!-- Subtracted corner ghost outline in terracotta -->
+    <polygon points="86,94 118,108 134,96 106,84" fill="#8C5A3C" opacity="0.22" stroke="#8C5A3C" stroke-width="1.2" stroke-dasharray="3 2"/>
+    <!-- Atrium cutout -->
+    <polygon points="98,58 122,68 106,77 82,67" fill="#7EA6A8" opacity="0.65" stroke="#5E7153" stroke-width="1"/>
+    <!-- Text -->
+    <text x="218" y="42" class="eyebrow">02 / SUBTRACT</text>
+    <text x="218" y="66" class="label">Bukaan Sirkulasi &amp; Atrium</text>
+    <text x="218" y="88" class="sub">Pengurangan massa pada sudut &amp; pusat</text>
+    <text x="218" y="104" class="sub">untuk membuka teras teduh, void taman,</text>
+    <text x="218" y="120" class="sub">serta alur pengunjung &amp; distributor.</text>
+  </g>
+
+  <!-- Connector arrow 2->3 -->
+  <line x1="862" y1="444" x2="862" y2="468" stroke="#8C5A3C" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+  <!-- STEP 03: LEVELING + KAWUNG FACADE -->
+  <g transform="translate(632, 472)">
+    <rect x="0" y="0" width="460" height="172" rx="4" fill="#FBF9F5" stroke="#8C5A3C" stroke-width="1.3"/>
+    <!-- Ground canopy base -->
+    <polygon points="34,104 120,142 194,102 184,96 118,132 42,98" fill="#EAE3D7" stroke="#24201D" stroke-width="1.1"/>
+    <!-- Ground floor recessed dark colonnade -->
+    <polygon points="42,98 118,132 118,148 42,114" fill="#6A6057" opacity="0.7" stroke="#24201D" stroke-width="1"/>
+    <polygon points="118,132 184,96 184,112 118,148" fill="#4F4741" opacity="0.75" stroke="#24201D" stroke-width="1"/>
+    <!-- Upper volume roof -->
+    <polygon points="106,30 184,64 118,100 40,66" fill="#F2ECE2" stroke="#24201D" stroke-width="1.2"/>
+    <!-- West corner block -->
+    <polygon points="40,66 78,83 78,114 40,97" fill="#D8CFC0" stroke="#24201D" stroke-width="1.2"/>
+    <!-- Signature Sloped Teak Batik Kawung Facade -->
+    <polygon points="78,83 118,100 124,128 74,106" fill="#8C5A3C" stroke="#24201D" stroke-width="1.2"/>
+    <polygon points="118,100 184,64 190,94 124,128" fill="#6F442B" stroke="#24201D" stroke-width="1.2"/>
+    <!-- Kawung oval accent marks -->
+    <ellipse cx="142" cy="96" rx="6" ry="3.5" transform="rotate(-28 142 96)" stroke="#F5EBDC" stroke-width="1" fill="none"/>
+    <ellipse cx="160" cy="87" rx="6" ry="3.5" transform="rotate(-28 160 87)" stroke="#F5EBDC" stroke-width="1" fill="none"/>
+    <ellipse cx="148" cy="107" rx="6" ry="3.5" transform="rotate(-28 148 107)" stroke="#F5EBDC" stroke-width="1" fill="none"/>
+    <ellipse cx="166" cy="98" rx="6" ry="3.5" transform="rotate(-28 166 98)" stroke="#F5EBDC" stroke-width="1" fill="none"/>
+    <!-- Text -->
+    <text x="218" y="42" class="eyebrow">03 / LEVELING &amp; KAWUNG</text>
+    <text x="218" y="66" class="label">2 Lantai &amp; Identitas Fasad</text>
+    <text x="218" y="88" class="sub">Penambahan leveling memperluas kapasitas</text>
+    <text x="218" y="104" class="sub">dagang &amp; foodcourt, dibalut selubung</text>
+    <text x="218" y="120" class="sub">kayu motif Batik Kawung yang modern</text>
+    <text x="218" y="136" class="sub">dan berkarakter lokal Jawa.</text>
+  </g>
+</svg>
