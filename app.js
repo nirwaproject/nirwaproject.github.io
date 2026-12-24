@@ -242,8 +242,8 @@ function renderHeroSwitcher() {
   const switcher = document.getElementById("hero-switcher");
   if (!switcher || !projects.length) return;
 
-  // Default highlight Pasar Jerakah (newest 02) or first project
-  const defaultIdx = Math.max(0, projects.findIndex(p => p.slug === "modern-market"));
+  // Default Hero preview to Project 01 so Featured Spread (02 Pasar Jerakah) right below stays visually distinct
+  const defaultIdx = 0;
 
   switcher.innerHTML = projects.map((p, idx) => `
     <button type="button"
@@ -311,10 +311,10 @@ function renderHomeWorks() {
     : projects.filter(p => getCategoryGroup(p) === activeFilter);
 
   const countEl = document.getElementById("works-count");
-  if (countEl) {
-    const num = String(filtered.length).padStart(2, "0");
-    countEl.textContent = `${num} Published`;
-  }
+  const metricCountEl = document.getElementById("works-metric-count");
+  const num = String(filtered.length).padStart(2, "0");
+  if (countEl) countEl.textContent = `${num} Published`;
+  if (metricCountEl) metricCountEl.textContent = num;
 
   const featuredEl = document.getElementById("featured-project");
   const moreEl = document.getElementById("more-projects");
