@@ -174,6 +174,72 @@ const FALLBACK_DATA = {
         { src: "./assets/images/sekayu-int-retail.jpg", caption: "Plate 06 — UMKM Folding-Gate Corridor & Atrium Void (Lt. 2)" },
         { src: "./assets/images/sekayu-int-rooftop.jpg", caption: "Plate 07 — Rooftop Garden & Curved Terracotta Pergolas (Golden Hour)" }
       ]
+    },
+    {
+      slug: "gor-basket-semarang",
+      index: "04",
+      status: "published",
+      category: "Public & Sports · Struktur 5",
+      year: "2026",
+      title: "GOR Basket Semarang — Long-Span Space Frame Arena",
+      shortTitle: "GOR Basket Semarang",
+      subtitle: "Struktur dan Teknologi Bangunan Lanjut (Semester 5 · 2026, Unika Soegijapranata) · An 83.56 × 67.61 m oval long-span indoor basketball arena crowned by a sculpted double-tier steel Space Frame dome, inclined perimeter V-columns, 360° daylight clerestory, and FIBA Level 1 sprung maple court.",
+      summary: "An 83.56 × 67.61 m oval indoor basketball arena in Semarang featuring a 50 × 65 m column-free double-layer Space Frame dome, porcelain enamel roof panels, perimeter V-columns, and a FIBA Level 1 maple court.",
+      specs: "Public & Sports · 2026 · 83.56 × 67.61 m · Space Frame Dome · FIBA Level 1",
+      homeImage: "./assets/images/gor-hero-se.jpg",
+      heroImage: "./assets/images/gor-hero-se.jpg",
+      heroCaption: "Plate 01 — Misty Parkland Street Perspective & Sweeping South Space-Frame Arch (Semarang, 2026)",
+      metadata: [
+        { label: "Footprint", value: "83.56 × 67.61 m (Oval Plan)" },
+        { label: "Roof System", value: "Double-Layer Space Frame + Enamel Panel" },
+        { label: "Court Spec", value: "FIBA Level 1 (28 × 15 m · Hard Maple)" },
+        { label: "Program", value: "Struktur & Teknologi Bangunan Lanjut" }
+      ],
+      narratives: [
+        {
+          eyebrow: "01 / Tectonic Concept & Long-Span Strategy",
+          heading: "Sculpting a column-free oval arena through a double-tier Space Frame.",
+          body: "Designed for Struktur & Teknologi Bangunan Lanjut (Semester 5, Unika Soegijapranata), GOR Basket Semarang translates long-span structural efficiency into an expressive civic landmark. A 50 × 65 m upper double-layer steel Space Frame dome (apex EL. +16.76 m) floats above a sweeping lower arch canopy anchored by inclined tubular V-shape perimeter columns and 24 structural concrete columns (950 × 950 mm, K-350) with ball-joint supports, keeping the entire spectator bowl and court completely unobstructed."
+        },
+        {
+          eyebrow: "02 / Clerestory Daylight, FIBA Floor & Integrated MEP",
+          heading: "Natural light, acoustic warmth, and full-system technical coordination.",
+          body: "Between the upper dome and lower shell, a 360° glass clerestory ring filters oblique tropical daylight onto the FIBA Level 1 sprung hardwood court (22 mm solid hard maple over shock-pad battens, EN 14904 Class A4) while vertical timber slats soften reverberation behind the monolithic crimson tribun. Above, 20 suspended 400W High-Bay LED fixtures deliver 1,000–1,500 lux at EL. +12.0 m, coordinated with fire-ring sprinklers, non-looping underground plumbing, and bore-pile foundations reaching EL. -15.1 m."
+        }
+      ],
+      kpis: [
+        { value: "83.6 × 67.6 m", title: "Oval Arena Footprint", desc: "Concourse, VIP lounge, locker rooms & perimeter V-columns", accent: "#8C5A3C" },
+        { value: "50 × 65 m", title: "Column-Free Space Frame", desc: "Double-layer ball-joint dome · EL. +16.76 m apex", accent: "#24201D" },
+        { value: "28 × 15 m", title: "FIBA Level 1 Court", desc: "22 mm solid hard maple sprung floor · EN 14904 Class A4", accent: "#5E7153" },
+        { value: "20× 400W", title: "Integrated Arena MEP", desc: "1,000–1,500 lux High-Bay · Fire Ring · Bore Pile -15.1 m", accent: "#8C5A3C" }
+      ],
+      zoningDiagram: {
+        eyebrow: "03 / Structural Tectonics & Layering",
+        heading: "3D Exploded Structural Axonometric",
+        meta: "Double-Tier Space Frame · 360° Clerestory · FIBA Bowl · Bore Pile",
+        src: "./assets/images/gor-tectonic-3d.png",
+        caption: "3D Exploded Structural & Spatial Axonometric — GOR Basket Semarang (83.56 × 67.61 m · Double-Layer Space Frame)",
+        layers: [
+          { title: "05 · Porcelain Enamel Roof Shell", desc: "Raised inner oval dome & sweeping south arch canopy (Vitreous Enamel Steel Panel)", color: "#6A6057" },
+          { title: "04 · Double-Layer Space Frame & Lighting", desc: "50 × 65 m ball-joint steel truss grid + 20× 400W High-Bay LED luminaires (EL. +12.0 m)", color: "#24201D" },
+          { title: "03 · Clerestory, Acoustic Wall & Columns", desc: "360° daylight glazing, vertical timber slats, perimeter V-columns & 24 concrete columns", color: "#8C5A3C" },
+          { title: "02 · Spectator Tribun, FIBA Court & Concourse", desc: "Curved crimson monolithic seating, 28 × 15 m hard maple court, VIP lounge & cafeteria", color: "#C48438" },
+          { title: "01 · Substructure Bore-Pile Foundation", desc: "Reinforced concrete pedestals, tie-beams (sloof), pile caps & bore piles to EL. -15.1 m", color: "#5E7153" }
+        ]
+      },
+      platesHeader: {
+        eyebrow: "04 / Atmospheric Visualization",
+        heading: "Misty Parkland Exteriors, Night Glow & Sunlit Arena",
+        meta: "06 Selected Plates · Exterior, Night & Interior"
+      },
+      plates: [
+        { src: "./assets/images/gor-ext-arch.jpg", caption: "Plate 02 — Symmetrical South Space-Frame Arch & Frameless Glass Entrance Portal" },
+        { src: "./assets/images/gor-ext-aerial.jpg", caption: "Plate 03 — Aerial Bird's-Eye Massing & Landscaped Civic Sports Park" },
+        { src: "./assets/images/gor-ext-night.jpg", caption: "Plate 04 — Foggy Blue-Hour Night View, Parkland Lighting & Motion Backlamp Trail" },
+        { src: "./assets/images/gor-int-panoramic.jpg", caption: "Plate 05 — Panoramic Arena Bowl, Red Monolithic Tribun & Long-Span Space Frame" },
+        { src: "./assets/images/gor-int-courtside.jpg", caption: "Plate 06 — Courtside Eye-Level Perspective on Sunlit FIBA Maple Floor" },
+        { src: "./assets/images/gor-int-symmetry.jpg", caption: "Plate 07 — Symmetrical Mid-Court View, Twin Hydraulic Hoops & Clerestory Daylight" }
+      ]
     }
   ]
 };
