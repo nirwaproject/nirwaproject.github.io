@@ -1389,3 +1389,92 @@ h1 em, h2 em {
     transform: none !important;
   }
 }
+
+/* ==========================================================================
+   Copyright & Visual Asset Protection (Nirwa Space — All Rights Reserved)
+   ========================================================================== */
+img,
+.plate-trigger,
+.plate-card,
+.lightbox-figure {
+  -webkit-user-drag: none;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+}
+
+.copyright-legal {
+  margin: 6px 0 0;
+  font-size: 11px;
+  line-height: 1.5;
+  color: var(--ink-taupe);
+  opacity: 0.85;
+  max-width: 440px;
+  margin-left: auto;
+}
+
+.case-copyright-notice {
+  margin-top: 48px;
+  padding: 18px 22px;
+  background: var(--bg-sand);
+  border: 1px solid var(--border-warm);
+  border-left: 3px solid var(--accent-terracotta);
+  font-size: 12px;
+  line-height: 1.6;
+  color: var(--ink-taupe);
+}
+
+.case-copyright-notice strong {
+  color: var(--ink-espresso);
+}
+
+.lightbox-copyright {
+  position: fixed;
+  top: 26px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 11px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: rgba(246, 242, 235, 0.72);
+  pointer-events: none;
+  z-index: 110;
+}
+
+.copyright-toast {
+  position: fixed;
+  left: 50%;
+  bottom: 28px;
+  transform: translate(-50%, 16px);
+  background: rgba(36, 32, 29, 0.94);
+  color: #F6F2EB;
+  border: 1px solid rgba(222, 214, 201, 0.25);
+  padding: 11px 20px;
+  font-size: 12px;
+  letter-spacing: 0.04em;
+  border-radius: 3px;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.25s ease, transform 0.25s ease;
+  z-index: 200;
+  text-align: center;
+  max-width: 90vw;
+}
+
+.copyright-toast.show {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+
+@media print {
+  body::after {
+    content: "© 2025–2026 Teddy Wadya Indra Nirwana — Nirwa Space (@nirwa.space) · All Rights Reserved";
+    position: fixed;
+    bottom: 12px;
+    left: 0;
+    right: 0;
+    text-align: center;
+    font-size: 10pt;
+    color: #6A6057;
+  }
+}

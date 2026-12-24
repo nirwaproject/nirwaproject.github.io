@@ -1,3 +1,5 @@
+// Copyright (c) 2025–2026 Teddy Wadya Indra Nirwana — Nirwa Space (Nirwa Project).
+// All Rights Reserved. Unauthorized copying, scraping, or redistribution is prohibited.
 // Nirwa Space — Minimalist Architectural Monograph App
 // Smooth 60fps scroll choreography, interactive hero switcher, category filtering & lightbox
 
@@ -556,6 +558,11 @@ function openCaseStudy(slug) {
           `).join("")}
         </div>
 
+        <div class="case-copyright-notice reveal">
+          <strong>&copy; 2025&ndash;2026 Teddy Wadya Indra Nirwana &mdash; Nirwa Space. All Rights Reserved.</strong><br />
+          All architectural designs, drawings, 3D models, diagrams, and renders for <em>${p.shortTitle || p.title}</em> are proprietary intellectual property protected under Indonesian Copyright Law (UU No. 28/2014). Unauthorized copying, downloading, or redistribution is strictly prohibited.
+        </div>
+
         ${nextP && nextP.slug !== p.slug ? `
           <div class="next-project-band reveal">
             <div>
@@ -706,5 +713,41 @@ async function loadProjects() {
   initRevealObserver(document);
   handleRoute();
 }
+
+// Copyright & Asset Protection Deterrents
+let toastTimer = null;
+function showCopyrightToast(msg) {
+  const el = document.getElementById("copyright-toast");
+  if (!el) return;
+  el.textContent = msg || "© Nirwa Space — Karya dilindungi hak cipta. Dilarang mengunduh atau menyalin tanpa izin tertulis.";
+  el.classList.add("show");
+  el.setAttribute("aria-hidden", "false");
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => {
+    el.classList.remove("show");
+    el.setAttribute("aria-hidden", "true");
+  }, 2600);
+}
+
+document.addEventListener("contextmenu", (e) => {
+  if (e.target.closest("img, figure, .plate-trigger, .lightbox")) {
+    e.preventDefault();
+    showCopyrightToast();
+  }
+});
+
+document.addEventListener("dragstart", (e) => {
+  if (e.target.tagName === "IMG") {
+    e.preventDefault();
+  }
+});
+
+document.addEventListener("keydown", (e) => {
+  const key = (e.key || "").toLowerCase();
+  if ((e.ctrlKey || e.metaKey) && (key === "s" || key === "u")) {
+    e.preventDefault();
+    showCopyrightToast("© Nirwa Space — Kode & karya dilindungi hak cipta (All Rights Reserved).");
+  }
+});
 
 loadProjects();

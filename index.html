@@ -1,8 +1,15 @@
 <!DOCTYPE html>
+<!--
+  Copyright (c) 2025–2026 Teddy Wadya Indra Nirwana — Nirwa Space (Nirwa Project).
+  All Rights Reserved. Unauthorized copying, downloading, scraping, or reuse is strictly prohibited.
+-->
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="author" content="Teddy Wadya Indra Nirwana — Nirwa Space" />
+  <meta name="copyright" content="Copyright (c) 2025–2026 Teddy Wadya Indra Nirwana — Nirwa Space. All Rights Reserved." />
+  <meta name="robots" content="noimageai, noai" />
   <title>Nirwa Space — Architecture &amp; Spatial Design</title>
   <link rel="icon" type="image/png" href="./assets/brand/favicon.png" />
   <meta name="description" content="Nirwa Space — Architecture &amp; Spatial Design Studio exploring tropical passive design, craft, and quiet proportions in Indonesia." />
@@ -189,7 +196,8 @@
           <span class="dot">&middot;</span>
           <button type="button" class="top-link" id="back-to-top">Top &uarr;</button>
         </div>
-        <p class="copyright">&copy; 2026 Nirwa Space — All Rights Reserved</p>
+        <p class="copyright">&copy; 2025&ndash;2026 Teddy Wadya Indra Nirwana &mdash; Nirwa Space. All Rights Reserved.</p>
+        <p class="copyright-legal">All designs, renders, 3D diagrams &amp; mascots are protected by copyright (UU No. 28/2014). Unauthorized copying or reuse is strictly prohibited.</p>
       </div>
     </div>
   </footer>
@@ -197,14 +205,18 @@
   <!-- Fullscreen Image Lightbox -->
   <div id="lightbox" class="lightbox hidden" role="dialog" aria-modal="true" aria-label="Image viewer">
     <div class="lightbox-counter" id="lightbox-counter">01 / 01</div>
+    <div class="lightbox-copyright" aria-hidden="true">&copy; Nirwa Space &middot; All Rights Reserved</div>
     <button class="lightbox-close" id="lightbox-close" aria-label="Close image viewer">&times;</button>
     <button class="lightbox-nav prev" id="lightbox-prev" aria-label="Previous image">&lsaquo;</button>
     <figure class="lightbox-figure">
-      <img id="lightbox-img" src="" alt="" />
+      <img id="lightbox-img" src="" alt="" draggable="false" />
       <figcaption id="lightbox-caption"></figcaption>
     </figure>
     <button class="lightbox-nav next" id="lightbox-next" aria-label="Next image">&rsaquo;</button>
   </div>
+
+  <!-- Subtle Copyright Protection Toast -->
+  <div id="copyright-toast" class="copyright-toast" role="status" aria-live="polite" aria-hidden="true"></div>
 
   <script src="./app.js"></script>
 </body>
