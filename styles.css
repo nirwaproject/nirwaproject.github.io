@@ -1461,23 +1461,23 @@ h1 em, h2 em {
 
 .plan-sheet-card {
   margin: 0;
-  background: #FFFFFF;
+  background: #FBF9F5;
   border: 1px solid var(--border-warm);
-  border-radius: 3px;
+  border-radius: 4px;
   overflow: hidden;
-  box-shadow: 0 8px 28px rgba(36, 32, 29, 0.05);
+  box-shadow: 0 12px 36px rgba(36, 32, 29, 0.06);
 }
 
 .plan-sheet-trigger {
-  background: #FFFFFF;
-  padding: 18px;
+  background: #FBF9F5;
+  padding: 0;
   border: none;
 }
 
 .plan-sheet-trigger img {
   width: 100%;
   height: auto;
-  max-height: 760px;
+  max-height: 820px;
   object-fit: contain;
 }
 
