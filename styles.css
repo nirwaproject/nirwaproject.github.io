@@ -1391,6 +1391,145 @@ h1 em, h2 em {
 }
 
 /* ==========================================================================
+   Technical Working Drawings / Floor Plans Band (SNI / ISO 128)
+   ========================================================================== */
+.plans-band {
+  padding: 72px 0 64px;
+  border-bottom: 1px solid var(--border-warm);
+  margin-bottom: 72px;
+  background: var(--bg-linen);
+}
+
+.plans-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 24px;
+  margin-bottom: 28px;
+  flex-wrap: wrap;
+}
+
+.plans-head h2 {
+  font-family: var(--font-serif);
+  font-weight: 400;
+  font-size: clamp(32px, 3vw, 44px);
+  line-height: 1.1;
+  margin: 4px 0 0;
+}
+
+.plan-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 24px;
+}
+
+.plan-tab {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 16px;
+  background: var(--bg-sand);
+  border: 1px solid var(--border-warm);
+  border-radius: 3px;
+  color: var(--ink-taupe);
+  font-family: var(--font-sans);
+  font-size: 12px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+
+.plan-tab:hover {
+  border-color: var(--accent-terracotta);
+  color: var(--ink-espresso);
+}
+
+.plan-tab.active {
+  background: var(--ink-espresso);
+  border-color: var(--ink-espresso);
+  color: #F6F2EB;
+}
+
+.plan-tab-code {
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  opacity: 0.85;
+}
+
+.plan-sheet-card {
+  margin: 0;
+  background: #FFFFFF;
+  border: 1px solid var(--border-warm);
+  border-radius: 3px;
+  overflow: hidden;
+  box-shadow: 0 8px 28px rgba(36, 32, 29, 0.05);
+}
+
+.plan-sheet-trigger {
+  background: #FFFFFF;
+  padding: 18px;
+  border: none;
+}
+
+.plan-sheet-trigger img {
+  width: 100%;
+  height: auto;
+  max-height: 760px;
+  object-fit: contain;
+}
+
+.plan-sheet-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  flex-wrap: wrap;
+  padding: 16px 22px;
+  background: var(--bg-sand);
+  border-top: 1px solid var(--border-warm);
+}
+
+.plan-sheet-badges {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.plan-badge-code {
+  background: var(--ink-espresso);
+  color: #F6F2EB;
+  padding: 4px 10px;
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  border-radius: 2px;
+}
+
+.plan-badge-spec {
+  background: var(--bg-linen);
+  border: 1px solid var(--border-warm);
+  color: var(--ink-espresso);
+  padding: 3px 9px;
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  border-radius: 2px;
+}
+
+.plan-sheet-caption {
+  margin: 0;
+  font-size: 12.5px;
+  color: var(--ink-taupe);
+  line-height: 1.5;
+}
+
+/* ==========================================================================
    Copyright & Visual Asset Protection (Nirwa Space — All Rights Reserved)
    ========================================================================== */
 img,

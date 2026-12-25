@@ -34,6 +34,21 @@
           "body": "A clean modular column grid minimizes construction waste and simplifies future expansion, while textured plaster, natural timber louvers, and shaded thresholds create a calm, timeless domestic atmosphere."
         }
       ],
+      "floorPlans": {
+        "eyebrow": "03 / Architectural Working Drawing (DED)",
+        "heading": "Technical Floor Plan",
+        "meta": "SNI / ISO 128 · Scale 1:50 · 6.00 × 10.00 m Plot",
+        "sheets": [
+          {
+            "code": "AR-01",
+            "label": "Denah Lantai Dasar",
+            "scale": "1 : 50",
+            "elevation": "EL. ±0.00 m",
+            "src": "./assets/images/rn-denah-ar01.png",
+            "caption": "AR-01 — Denah Lantai Dasar Rumah Nusantara (Skala 1:50 · Grid 1–5 & A–I · Dimensi 600 × 1000 cm · Peil Elevasi & Notasi SNI)"
+          }
+        ]
+      },
       "plates": [
         {
           "src": "./assets/images/rumah-nusantara-hero.jpg",
@@ -112,10 +127,48 @@
           { "title": "01 · Area Tapak (KDB 60% · KDH 30%)", "desc": "Trapezoidal plot balancing buildable footprint, organized parking, stormwater infiltration, and shaded public walkways", "color": "#5E7153" }
         ]
       },
+      "floorPlans": {
+        "eyebrow": "04 / Architectural Working Drawings (DED)",
+        "heading": "Technical Floor Plans",
+        "meta": "02 Sheets · Scale 1:100 · Grids A–I & 1–7",
+        "sheets": [
+          {
+            "code": "AR-01",
+            "label": "Denah Lantai 1",
+            "scale": "1 : 100",
+            "elevation": "EL. ±0.00 m",
+            "src": "./assets/images/pj-denah-lt1.png",
+            "caption": "AR-01 — Denah Lantai 1 Pasar Jerakah (Skala 1:100 · 41,0 × 30,0 m · Kios Pakaian, Los Kering, Los Sayur, Atrium & Loading Dock)"
+          },
+          {
+            "code": "AR-02",
+            "label": "Denah Lantai 2",
+            "scale": "1 : 100",
+            "elevation": "EL. +4.00 m",
+            "src": "./assets/images/pj-denah-lt2.png",
+            "caption": "AR-02 — Denah Lantai 2 Pasar Jerakah (Skala 1:100 · 33,0 × 30,0 m · Los Basah/Daging, Tenan Foodcourt, Void Atrium & Ramp Difabel)"
+          }
+        ]
+      },
       "platesHeader": {
-        "eyebrow": "04 / Atmospheric Visualization",
+        "eyebrow": "05 / Atmospheric Visualization",
         "heading": "Foggy Morning Exteriors & Sunlit Interiors",
         "meta": "06 Selected Plates · Exterior & Interior"
+      },
+      "floorPlans": {
+        "eyebrow": "03 / Architectural Working Drawing (DED)",
+        "heading": "Technical Floor Plan",
+        "meta": "SNI / ISO 128 · Scale 1:50 · 6.00 × 10.00 m Plot",
+        "sheets": [
+          {
+            "code": "AR-01",
+            "label": "Denah Lantai Dasar",
+            "scale": "1 : 50",
+            "elevation": "EL. ±0.00 m",
+            "src": "./assets/images/rn-denah-ar01.png",
+            "caption": "AR-01 — Denah Lantai Dasar Rumah Nusantara (Skala 1:50 · Grid 1–5 & A–I · Dimensi 600 × 1000 cm · Peil Elevasi & Notasi SNI)"
+          }
+        ]
       },
       "plates": [
         {
@@ -196,10 +249,72 @@
           { "title": "01 · Ground Floor 6.0 m (KDH 20%)", "desc": "Fire-Truck Access · Organized Parking · Shingle Canopy Retail", "color": "#24201D" }
         ]
       },
+      "floorPlans": {
+        "eyebrow": "04 / Architectural Working Drawings (DED)",
+        "heading": "Technical Floor Plans (All Levels)",
+        "meta": "05 Sheets · SNI / ISO 128 · Grids 1–11 & A–E (57 × 24 m)",
+        "sheets": [
+          {
+            "code": "AR-01",
+            "label": "Ground Floor",
+            "scale": "1 : 200",
+            "elevation": "EL. ±0.00 m",
+            "src": "./assets/images/sekayu-denah-gf.png",
+            "caption": "AR-01 — Denah Ground Floor Kampung Vertikal Sekayu (Skala 1:200 · Parkir 120 Motor, Retail & Taman Depan, Akses Damkar & Core)"
+          },
+          {
+            "code": "AR-02",
+            "label": "Lt. 2 Komunal",
+            "scale": "1 : 250",
+            "elevation": "EL. +6.00 m",
+            "src": "./assets/images/sekayu-denah-lt2.png",
+            "caption": "AR-02 — Denah Lantai 2 Komunal Ekonomi (Skala 1:250 · 4 Kios UMKM Folding Gate, Koperasi, Laundry Komunal & Food Court)"
+          },
+          {
+            "code": "AR-03",
+            "label": "Lt. Tipikal (3–4 & 6–8)",
+            "scale": "1 : 250",
+            "elevation": "EL. +9.50–23.00 m",
+            "src": "./assets/images/sekayu-denah-tipikal.png",
+            "caption": "AR-03 — Denah Lantai Tipikal Hunian (Skala 1:250 · 14 Unit Hunian 6×6 m, 2 Tangga Darurat + Smoke Lobby SNI, 14 Shaft Plumbing & Void)"
+          },
+          {
+            "code": "AR-04",
+            "label": "Lt. 5 Komunal & Budaya",
+            "scale": "1 : 250",
+            "elevation": "EL. +16.50 m",
+            "src": "./assets/images/sekayu-denah-lt5.png",
+            "caption": "AR-04 — Denah Lantai 5 Komunal & Budaya (Skala 1:250 · Mushola Soko Guru Masjid Sekayu, Ampiteater Kayu, Balai Warga & Skywalk)"
+          },
+          {
+            "code": "AR-05",
+            "label": "Rooftop Garden",
+            "scale": "1 : 250",
+            "elevation": "EL. +26.50 m",
+            "src": "./assets/images/sekayu-denah-rooftop.png",
+            "caption": "AR-05 — Denah Rooftop Garden & Utilitas (Skala 1:250 · RTH 40%, 5 Pergola Lengkung, Panel Surya PLTS, Roof Tank FRP & RWH)"
+          }
+        ]
+      },
       "platesHeader": {
-        "eyebrow": "04 / Atmospheric Visualization",
+        "eyebrow": "05 / Atmospheric Visualization",
         "heading": "Exterior Fog & Golden-Hour Interiors",
         "meta": "06 Selected Plates · Exterior & Interior"
+      },
+      "floorPlans": {
+        "eyebrow": "03 / Architectural Working Drawing (DED)",
+        "heading": "Technical Floor Plan",
+        "meta": "SNI / ISO 128 · Scale 1:50 · 6.00 × 10.00 m Plot",
+        "sheets": [
+          {
+            "code": "AR-01",
+            "label": "Denah Lantai Dasar",
+            "scale": "1 : 50",
+            "elevation": "EL. ±0.00 m",
+            "src": "./assets/images/rn-denah-ar01.png",
+            "caption": "AR-01 — Denah Lantai Dasar Rumah Nusantara (Skala 1:50 · Grid 1–5 & A–I · Dimensi 600 × 1000 cm · Peil Elevasi & Notasi SNI)"
+          }
+        ]
       },
       "plates": [
         {
@@ -280,10 +395,40 @@
           { "title": "01 · Substructure Bore-Pile Foundation", "desc": "Reinforced concrete pedestals, tie-beams (sloof), pile caps & bore piles to EL. -15.1 m", "color": "#5E7153" }
         ]
       },
+      "floorPlans": {
+        "eyebrow": "04 / Architectural Working Drawing (DED)",
+        "heading": "Technical Floor Plan",
+        "meta": "SNI / ISO 128 · Scale 1:200 · Grids 1–8 & A–G (83.56 × 67.61 m)",
+        "sheets": [
+          {
+            "code": "AR-01",
+            "label": "Denah Lantai Dasar",
+            "scale": "1 : 200",
+            "elevation": "EL. ±0.00 m",
+            "src": "./assets/images/gor-denah-ar01.png",
+            "caption": "AR-01 — Denah Arsitektur Lantai Dasar GOR Basket Semarang (Skala 1:200 · 83,564 × 67,614 m · Lapangan FIBA, Tribun, Concourse, Jadwal Pintu & Potongan A-A/B-B)"
+          }
+        ]
+      },
       "platesHeader": {
-        "eyebrow": "04 / Atmospheric Visualization",
+        "eyebrow": "05 / Atmospheric Visualization",
         "heading": "Misty Parkland Exteriors, Night Glow & Sunlit Arena",
         "meta": "06 Selected Plates · Exterior, Night & Interior"
+      },
+      "floorPlans": {
+        "eyebrow": "03 / Architectural Working Drawing (DED)",
+        "heading": "Technical Floor Plan",
+        "meta": "SNI / ISO 128 · Scale 1:50 · 6.00 × 10.00 m Plot",
+        "sheets": [
+          {
+            "code": "AR-01",
+            "label": "Denah Lantai Dasar",
+            "scale": "1 : 50",
+            "elevation": "EL. ±0.00 m",
+            "src": "./assets/images/rn-denah-ar01.png",
+            "caption": "AR-01 — Denah Lantai Dasar Rumah Nusantara (Skala 1:50 · Grid 1–5 & A–I · Dimensi 600 × 1000 cm · Peil Elevasi & Notasi SNI)"
+          }
+        ]
       },
       "plates": [
         {
