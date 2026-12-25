@@ -1605,15 +1605,39 @@ img,
   transform: translate(-50%, 0);
 }
 
+/* Brief visual shield triggered strictly on PrintScreen key (zero split-screen blur) */
+body.capture-flash .plate-trigger img,
+body.capture-flash .lightbox-figure img,
+body.capture-flash .plan-sheet-trigger img {
+  filter: blur(20px) brightness(0.85);
+  transition: filter 0.08s ease;
+}
+
+/* Block image & floor plan extraction via Browser Print / Save as PDF */
 @media print {
-  body::after {
-    content: "© 2025–2026 Teddy Wadya Indra Nirwana — Nirwa Space (@nirwa.space) · All Rights Reserved";
-    position: fixed;
-    bottom: 12px;
-    left: 0;
-    right: 0;
+  img,
+  .hero-plate,
+  .featured-media,
+  .work-card-thumb,
+  .case-hero-img,
+  .zoning-figure,
+  .plan-sheet-card,
+  .plates-grid,
+  .lightbox {
+    display: none !important;
+    visibility: hidden !important;
+  }
+
+  body::before {
+    content: "© 2025–2026 Teddy Wadya Indra Nirwana — Nirwa Space (@nirwa.space) · All Rights Reserved. Printing and PDF export of architectural plates, renders, and working drawings are disabled. Please review the live portfolio at https://nirwaproject.github.io/";
+    display: block;
+    margin: 24px 0;
+    padding: 20px 24px;
+    border: 1.5px solid #24201D;
+    background: #F6F2EB;
+    color: #24201D;
+    font-size: 11pt;
+    line-height: 1.6;
     text-align: center;
-    font-size: 10pt;
-    color: #6A6057;
   }
 }

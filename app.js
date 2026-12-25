@@ -981,12 +981,47 @@ document.addEventListener("dragstart", (e) => {
   }
 });
 
+let captureFlashTimer = null;
+function triggerCaptureDeterrent() {
+  document.body.classList.add("capture-flash");
+  clearTimeout(captureFlashTimer);
+  captureFlashTimer = setTimeout(() => {
+    document.body.classList.remove("capture-flash");
+  }, 1200);
+  try {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText("© 2025–2026 Teddy Wadya Indra Nirwana — Nirwa Space (@nirwa.space). All Rights Reserved.").catch(() => {});
+    }
+  } catch {}
+  showCopyrightToast("© Nirwa Space — Tangkapan layar & pengunduhan tanpa izin dilarang (All Rights Reserved).");
+}
+
 document.addEventListener("keydown", (e) => {
   const key = (e.key || "").toLowerCase();
+  if (key === "printscreen") {
+    e.preventDefault();
+    triggerCaptureDeterrent();
+    return;
+  }
+  if ((e.ctrlKey || e.metaKey) && key === "p") {
+    e.preventDefault();
+    showCopyrightToast("© Nirwa Space — Pencetakan & ekspor PDF dibatasi (All Rights Reserved).");
+    return;
+  }
   if ((e.ctrlKey || e.metaKey) && (key === "s" || key === "u")) {
     e.preventDefault();
     showCopyrightToast("© Nirwa Space — Kode & karya dilindungi hak cipta (All Rights Reserved).");
   }
+});
+
+document.addEventListener("keyup", (e) => {
+  if ((e.key || "").toLowerCase() === "printscreen") {
+    triggerCaptureDeterrent();
+  }
+});
+
+window.addEventListener("beforeprint", () => {
+  showCopyrightToast("© Nirwa Space — Gambar & denah dinonaktifkan pada mode cetak/PDF.");
 });
 
 loadProjects();
