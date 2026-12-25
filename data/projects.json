@@ -155,21 +155,7 @@
         "heading": "Foggy Morning Exteriors & Sunlit Interiors",
         "meta": "06 Selected Plates · Exterior & Interior"
       },
-      "floorPlans": {
-        "eyebrow": "03 / Architectural Working Drawing (DED)",
-        "heading": "Technical Floor Plan",
-        "meta": "SNI / ISO 128 · Scale 1:50 · 6.00 × 10.00 m Plot",
-        "sheets": [
-          {
-            "code": "AR-01",
-            "label": "Denah Lantai Dasar",
-            "scale": "1 : 50",
-            "elevation": "EL. ±0.00 m",
-            "src": "./assets/images/rn-denah-ar01.png",
-            "caption": "AR-01 — Denah Lantai Dasar Rumah Nusantara (Skala 1:50 · Grid 1–5 & A–I · Dimensi 600 × 1000 cm · Peil Elevasi & Notasi SNI)"
-          }
-        ]
-      },
+
       "plates": [
         {
           "src": "./assets/images/pasar-jerakah-ext-entrance.jpg",
@@ -301,21 +287,7 @@
         "heading": "Exterior Fog & Golden-Hour Interiors",
         "meta": "06 Selected Plates · Exterior & Interior"
       },
-      "floorPlans": {
-        "eyebrow": "03 / Architectural Working Drawing (DED)",
-        "heading": "Technical Floor Plan",
-        "meta": "SNI / ISO 128 · Scale 1:50 · 6.00 × 10.00 m Plot",
-        "sheets": [
-          {
-            "code": "AR-01",
-            "label": "Denah Lantai Dasar",
-            "scale": "1 : 50",
-            "elevation": "EL. ±0.00 m",
-            "src": "./assets/images/rn-denah-ar01.png",
-            "caption": "AR-01 — Denah Lantai Dasar Rumah Nusantara (Skala 1:50 · Grid 1–5 & A–I · Dimensi 600 × 1000 cm · Peil Elevasi & Notasi SNI)"
-          }
-        ]
-      },
+
       "plates": [
         {
           "src": "./assets/images/sekayu-ext-se-canopy.jpg",
@@ -415,21 +387,7 @@
         "heading": "Misty Parkland Exteriors, Night Glow & Sunlit Arena",
         "meta": "06 Selected Plates · Exterior, Night & Interior"
       },
-      "floorPlans": {
-        "eyebrow": "03 / Architectural Working Drawing (DED)",
-        "heading": "Technical Floor Plan",
-        "meta": "SNI / ISO 128 · Scale 1:50 · 6.00 × 10.00 m Plot",
-        "sheets": [
-          {
-            "code": "AR-01",
-            "label": "Denah Lantai Dasar",
-            "scale": "1 : 50",
-            "elevation": "EL. ±0.00 m",
-            "src": "./assets/images/rn-denah-ar01.png",
-            "caption": "AR-01 — Denah Lantai Dasar Rumah Nusantara (Skala 1:50 · Grid 1–5 & A–I · Dimensi 600 × 1000 cm · Peil Elevasi & Notasi SNI)"
-          }
-        ]
-      },
+
       "plates": [
         {
           "src": "./assets/images/gor-ext-arch.jpg",
