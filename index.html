@@ -15,7 +15,7 @@
   <meta name="description" content="Nirwa Space — Architecture &amp; Spatial Design Studio exploring tropical passive design, craft, and quiet proportions in Indonesia." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Plus+Jakarta+Sans:wght@400;500;600&family=Space+Mono:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="./styles.css" />
 </head>
 <body>
@@ -28,104 +28,121 @@
       <a href="#home" class="brand" id="brand-link" aria-label="Nirwa Space Home">
         <img src="./assets/brand/nirwa-space-icon.png" alt="Nirwa Space Mascot" class="brand-mark" />
         <span class="brand-name">Nirwa Space</span>
+        <svg class="brand-star" viewBox="0 0 24 24" width="13" height="13" aria-hidden="true">
+          <path d="M12 1L14.4 8.6L22.5 9.2L16.1 14L18.2 22L12 17.3L5.8 22L7.9 14L1.5 9.2L9.6 8.6Z" fill="currentColor" />
+        </svg>
       </a>
 
       <nav class="nav-links" aria-label="Primary">
         <a href="#works" class="nav-link active" data-nav="works">Works</a>
         <a href="#about" class="nav-link" data-nav="about">Studio</a>
-        <a href="#contact" class="nav-link" data-nav="contact">Contact</a>
-        <a href="https://www.instagram.com/nirwa.space?gwpx=MTlhZWNqeHBwYjNqYQ==" target="_blank" rel="noopener noreferrer" class="nav-pill">Instagram <span aria-hidden="true">&#8599;</span></a>
+        <a href="#contact" class="nav-link nav-link-contact" data-nav="contact">Contact</a>
+        <a href="https://www.instagram.com/nirwa.space?gwpx=MTlhZWNqeHBwYjNqYQ==" target="_blank" rel="noopener noreferrer" class="nav-tag">
+          <span class="nav-tag-full">Instagram</span><span class="nav-tag-short">IG</span> <span aria-hidden="true">&#8599;</span>
+        </a>
       </nav>
     </div>
   </header>
 
   <!-- HOME VIEW -->
   <main id="home-view" class="view-enter">
-    <!-- Minimal Editorial Hero with Interactive Plate Switcher -->
+    <!-- Organic Editorial Hero with Subtle Skate-Zine Accents -->
     <section class="hero" id="home">
       <div class="container">
+        <div class="hero-top-meta">
+          <span class="mono-tag">
+            <span class="reg-cross" aria-hidden="true">+</span>
+            SEMARANG, IDN &mdash; ARCHIVE ISSUE 04
+          </span>
+          <span class="mono-tag hero-coords">06&deg;58&prime;S 110&deg;25&prime;E &middot; 2025&ndash;2026</span>
+        </div>
+
         <div class="hero-grid">
           <div class="hero-copy">
-            <p class="eyebrow reveal">Indonesia &middot; Architecture &amp; Spatial Design</p>
-            <h1 class="reveal reveal-delay-1">
-              Quiet architecture shaped by <em>tropical light</em> and honest craft.
+            <h1>
+              Quiet architecture shaped by
+              <em class="accent-underline">
+                tropical light
+                <svg class="hand-underline" viewBox="0 0 220 14" preserveAspectRatio="none" aria-hidden="true">
+                  <path d="M2 10.5C48 4.2 132 3.1 218 8.8" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" />
+                </svg>
+              </em>
+              and honest craft.
             </h1>
-            <p class="lead reveal reveal-delay-2">
-              Selected public markets, sports arenas, vertical kampungs, and passive tropical dwellings by
+
+            <p class="lead">
+              Selected public markets, long-span sports arenas, vertical kampungs, and passive tropical dwellings by
               <strong>Nirwa Space</strong>.
             </p>
-            <div class="hero-actions reveal reveal-delay-3">
-              <a href="#works" class="btn-primary">
-                <span>Explore Works</span>
+
+            <div class="hero-actions">
+              <a href="#works" class="btn-ink">
+                <span>Explore Archive</span>
                 <span class="btn-arrow" aria-hidden="true">&rarr;</span>
               </a>
               <button class="editorial-link" id="hero-open-active" data-open-project="rumah-nusantara">
-                View Active Plate <span aria-hidden="true">&#8599;</span>
+                Open Active Study <span aria-hidden="true">&#8599;</span>
               </button>
             </div>
 
-            <!-- Ultra-Minimal Interactive Project Index Switcher -->
-            <div class="hero-switcher reveal reveal-delay-4" id="hero-switcher" role="tablist" aria-label="Preview featured projects">
+            <!-- Interactive Index List -->
+            <div class="hero-switcher" id="hero-switcher" role="tablist" aria-label="Preview featured projects">
               <!-- Populated dynamically by app.js -->
             </div>
           </div>
 
-          <figure class="hero-plate reveal reveal-delay-2">
-            <button class="plate-trigger hero-trigger" id="hero-plate-trigger"
-              data-lightbox-src="./assets/images/rumah-nusantara-hero.jpg"
-              data-lightbox-caption="Plate 01 — Rumah Nusantara, BTN Housing Competition (Indonesia · 2025)"
-              aria-label="Inspect featured architectural render">
-              <img id="hero-plate-img" src="./assets/images/rumah-nusantara-hero.jpg" alt="Rumah Nusantara — BTN Housing Competition by Nirwa Space" />
-              <span class="hover-badge" aria-hidden="true">Inspect Plate &#8599;</span>
-            </button>
+          <figure class="hero-plate">
+            <!-- Subtle Skate-Star Graphic Ornament (Restrained Accent) -->
+            <svg class="skate-star hero-star" viewBox="0 0 64 64" aria-hidden="true">
+              <path d="M32 2L38.5 22.8L60.5 23.6L43.2 36.8L49.4 58.2L32 45.4L14.6 58.2L20.8 36.8L3.5 23.6L25.5 22.8Z" fill="currentColor" stroke="#1C1917" stroke-width="2.2" stroke-linejoin="miter" />
+            </svg>
+
+            <div class="plate-frame">
+              <button class="plate-trigger hero-trigger" id="hero-plate-trigger"
+                data-lightbox-src="./assets/images/rumah-nusantara-hero.jpg"
+                data-lightbox-caption="Plate 01 — Rumah Nusantara, BTN Housing Competition (Indonesia · 2025)"
+                aria-label="Inspect featured architectural render">
+                <img id="hero-plate-img" src="./assets/images/rumah-nusantara-hero.jpg" alt="Rumah Nusantara — BTN Housing Competition by Nirwa Space" />
+              </button>
+            </div>
+
             <figcaption class="plate-caption">
-              <span id="hero-plate-title">01 — Rumah Nusantara</span>
-              <span id="hero-plate-year">Competition &middot; 2025</span>
+              <span class="plate-caption-main" id="hero-plate-title">01 &mdash; Rumah Nusantara</span>
+              <span class="plate-caption-side">
+                <span id="hero-plate-year">Competition &middot; 2025</span>
+                <span class="plate-inspect-hint" aria-hidden="true">Zoom &#8599;</span>
+              </span>
             </figcaption>
           </figure>
         </div>
       </div>
     </section>
 
-    <!-- Selected Works -->
+    <!-- Selected Works (Organic Asymmetric Editorial Archive) -->
     <section class="works" id="works">
       <div class="container">
-        <div class="rule"></div>
         <div class="section-head reveal">
           <div class="section-title-group">
-            <p class="eyebrow">Curated Archive &middot; 2025 &ndash; 2026</p>
+            <p class="mono-eyebrow">
+              <svg class="mini-star" viewBox="0 0 24 24" width="11" height="11" aria-hidden="true">
+                <path d="M12 0L14.8 9.2L24 12L14.8 14.8L12 24L9.2 14.8L0 12L9.2 9.2Z" fill="currentColor" />
+              </svg>
+              Curated Archive &middot; <span id="works-count">04 Studies</span>
+            </p>
             <h2>Selected Works</h2>
-          </div>
-
-          <div class="archive-metrics" aria-label="Archive summary">
-            <div class="metric-cell">
-              <span class="metric-num" id="works-metric-count">04</span>
-              <span class="metric-label">Published<br />Studies</span>
-            </div>
-            <div class="metric-cell">
-              <span class="metric-num">25&ndash;26</span>
-              <span class="metric-label">Archive<br />Years</span>
-            </div>
-            <div class="metric-cell">
-              <span class="metric-num">IDN</span>
-              <span class="metric-label">Semarang<br />&amp; Beyond</span>
-            </div>
           </div>
 
           <div class="works-controls">
             <div class="filter-tabs" id="filter-tabs" role="tablist" aria-label="Filter projects by category">
-              <button class="filter-tab active" data-filter="all" role="tab" aria-selected="true">All</button>
+              <button class="filter-tab active" data-filter="all" role="tab" aria-selected="true">All <span class="tab-count">04</span></button>
               <button class="filter-tab" data-filter="public" role="tab" aria-selected="false">Public</button>
               <button class="filter-tab" data-filter="housing" role="tab" aria-selected="false">Housing</button>
             </div>
           </div>
         </div>
 
-        <!-- Featured Project Spread -->
-        <div id="featured-project"></div>
-
-        <!-- Editorial Archive Grid -->
-        <div class="works-grid" id="more-projects"></div>
+        <!-- Organic Editorial Archive Container -->
+        <div id="works-archive" class="works-archive"></div>
       </div>
     </section>
 
@@ -133,44 +150,62 @@
     <section class="about-band" id="about">
       <div class="container about-grid">
         <div class="about-bio reveal">
-          <p class="eyebrow">Studio</p>
+          <p class="mono-eyebrow">
+            <span class="reg-cross" aria-hidden="true">+</span> Studio Notes
+          </p>
           <h2>Designing grounded spaces for <em>tropical living</em>.</h2>
           <p>
             <strong>Nirwa Space</strong> is an independent architecture and spatial design practice
-            rooted in quiet proportions — balancing light and shadow, inside and outside, local craft
+            rooted in quiet proportions &mdash; balancing light and shadow, inside and outside, local craft
             and contemporary clarity. Every project bridges technical CAD discipline with atmospheric
             spatial storytelling.
           </p>
+
+          <!-- Hand-Drawn Mascot with Subtle Skate-Zine Sticker Framing -->
           <figure class="studio-mascot-stamp">
-            <img src="./assets/brand/nirwa-space-overtime.png" alt="Nirwa Space Late-Night Studio Mascot" loading="lazy" />
+            <div class="mascot-sticker-wrap">
+              <svg class="skate-star mascot-star-lg" viewBox="0 0 64 64" aria-hidden="true">
+                <path d="M32 2L38.2 23.2L60 24L42.8 37L49 58.5L32 45.6L15 58.5L21.2 37L4 24L25.8 23.2Z" fill="currentColor" />
+              </svg>
+              <svg class="skate-star mascot-star-sm" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M12 0L14.6 9.4L24 12L14.6 14.6L12 24L9.4 14.6L0 12L9.4 9.4Z" fill="currentColor" />
+              </svg>
+              <img src="./assets/brand/nirwa-space-overtime.png" alt="Nirwa Space Late-Night Studio Mascot" loading="lazy" />
+              <span class="zine-seal" aria-hidden="true">SMG &middot; EST. 25</span>
+            </div>
             <figcaption>Late-night studio companion &middot; Nirwa Space</figcaption>
           </figure>
         </div>
 
-        <div class="about-disciplines reveal reveal-delay-2">
-          <p class="eyebrow">Practice &amp; Craft</p>
+        <div class="about-disciplines reveal reveal-delay-1">
+          <p class="mono-eyebrow">Practice &amp; Craft</p>
           <div class="discipline-list">
             <div class="discipline-item">
               <span class="discipline-num">01</span>
               <div>
                 <h3>Architecture &amp; Spatial Planning</h3>
-                <p>Public Markets · Vertical Housing · Tropical Passive Cooling &amp; Programming</p>
+                <p>Public Markets &middot; Vertical Housing &middot; Tropical Passive Cooling &amp; Programming</p>
               </div>
             </div>
             <div class="discipline-item">
               <span class="discipline-num">02</span>
               <div>
                 <h3>3D Modeling &amp; Technical CAD</h3>
-                <p>SketchUp · AutoCAD Working Drawings · Structural &amp; Site Coordination</p>
+                <p>SketchUp &middot; AutoCAD Working Drawings &middot; Structural &amp; Site Coordination</p>
               </div>
             </div>
             <div class="discipline-item">
               <span class="discipline-num">03</span>
               <div>
                 <h3>Visualization &amp; Editorial Diagrams</h3>
-                <p>Atmospheric Rendering · Exploded 3D Axonometrics · Figma &amp; Monograph Design</p>
+                <p>Atmospheric Rendering &middot; Exploded 3D Axonometrics &middot; Monograph &amp; Zine Direction</p>
               </div>
             </div>
+          </div>
+
+          <div class="studio-colophon-note">
+            <span class="reg-cross" aria-hidden="true">+</span>
+            <span>Semarang, Indonesia &mdash; Independent spatial archive &amp; technical monograph.</span>
           </div>
         </div>
       </div>
@@ -180,12 +215,17 @@
   <!-- CASE STUDY VIEW (Dynamic) -->
   <main id="case-study-view" class="hidden" aria-live="polite"></main>
 
-  <!-- Minimalist Footer -->
+  <!-- Minimalist Editorial Footer -->
   <footer class="site-footer" id="contact">
     <div class="container footer-inner">
       <div class="footer-left">
-        <p class="eyebrow">Inquiries &amp; Collaborations</p>
-        <h2>Let’s build something <em>thoughtful</em>.</h2>
+        <p class="mono-eyebrow">
+          <svg class="mini-star" viewBox="0 0 24 24" width="11" height="11" aria-hidden="true">
+            <path d="M12 0L14.8 9.2L24 12L14.8 14.8L12 24L9.2 14.8L0 12L9.2 9.2Z" fill="currentColor" />
+          </svg>
+          Inquiries &amp; Collaborations
+        </p>
+        <h2>Let&rsquo;s build something <em>thoughtful</em>.</h2>
         <a href="https://www.instagram.com/nirwa.space?gwpx=MTlhZWNqeHBwYjNqYQ==" target="_blank" rel="noopener noreferrer" class="email-link">@nirwa.space &#8599;</a>
       </div>
       <div class="footer-right">
@@ -193,6 +233,8 @@
           <a href="https://www.instagram.com/nirwa.space?gwpx=MTlhZWNqeHBwYjNqYQ==" target="_blank" rel="noopener noreferrer">Instagram</a>
           <span class="dot">&middot;</span>
           <a href="#works">Works</a>
+          <span class="dot">&middot;</span>
+          <a href="#about">Studio</a>
           <span class="dot">&middot;</span>
           <button type="button" class="top-link" id="back-to-top">Top &uarr;</button>
         </div>

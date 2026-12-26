@@ -556,71 +556,86 @@ function renderHomeWorks() {
     : projects.filter(p => getCategoryGroup(p) === activeFilter);
 
   const countEl = document.getElementById("works-count");
-  const metricCountEl = document.getElementById("works-metric-count");
   const num = String(filtered.length).padStart(2, "0");
-  if (countEl) countEl.textContent = `${num} Published`;
-  if (metricCountEl) metricCountEl.textContent = num;
+  if (countEl) countEl.textContent = `${num} ${filtered.length === 1 ? "Study" : "Studies"}`;
 
-  const featuredEl = document.getElementById("featured-project");
-  const moreEl = document.getElementById("more-projects");
+  const archiveEl = document.getElementById("works-archive");
+  if (!archiveEl) return;
 
   if (!filtered.length) {
-    featuredEl.innerHTML = "";
-    moreEl.innerHTML = "";
+    archiveEl.innerHTML = "";
     return;
   }
 
-  // Highlight Pasar Jerakah when viewing all, or first matching project
-  const featured = activeFilter === "all"
-    ? (filtered.find(p => p.slug === "modern-market") || filtered[0])
-    : filtered[0];
-  const others = filtered.filter(p => p.slug !== featured.slug);
-
-  featuredEl.innerHTML = `
-    <article class="featured-spread reveal">
-      <div class="featured-media">
-        <button class="plate-trigger" data-open-project="${featured.slug}" aria-label="Open ${featured.shortTitle || featured.title} case study">
-          <img src="${featured.homeImage || featured.heroImage}" alt="${featured.title}" />
-          <span class="hover-badge" aria-hidden="true">Read Case Study &rarr;</span>
-        </button>
+  const renderSpread = (p, reversed = false) => `
+    <article class="archive-spread ${reversed ? "is-reversed" : ""} reveal">
+      <div class="spread-media">
+        <div class="plate-frame">
+          <button class="plate-trigger" data-open-project="${p.slug}" aria-label="Open ${p.shortTitle || p.title} case study">
+            <img src="${p.homeImage || p.heroImage}" alt="${p.title}" loading="lazy" />
+          </button>
+        </div>
+        <div class="caption-action">
+          <span>Plate ${p.index} &mdash; ${p.shortTitle || p.title}</span>
+          <span class="caption-action-link">Read Study &rarr;</span>
+        </div>
       </div>
-      <div class="featured-text">
-        <p class="eyebrow">Work ${featured.index} &middot; ${featured.category}</p>
-        <h3>${featured.title}</h3>
-        <p class="summary">${featured.summary}</p>
-        <p class="specs">${featured.specs || ""}</p>
-        <button class="editorial-link" data-open-project="${featured.slug}">
+      <div class="spread-copy">
+        <div class="spread-meta-row">
+          <span>${p.index} / ${p.category}</span>
+          <span class="spread-year">${p.year}</span>
+        </div>
+        <h3>${p.title}</h3>
+        <p class="spread-summary">${p.summary}</p>
+        ${p.specs ? `<p class="spread-specs">${p.specs}</p>` : ""}
+        <button class="editorial-link" data-open-project="${p.slug}">
           Read Case Study <span aria-hidden="true">&rarr;</span>
         </button>
       </div>
     </article>
   `;
 
-  moreEl.innerHTML = others.map((p, i) => {
-    const isClickable = p.status !== "upcoming" && (p.heroImage || p.homeImage);
-    return `
-      <article class="work-card reveal reveal-delay-${(i % 2) + 1}">
-        <div class="work-card-thumb">
-          ${p.homeImage
-            ? (isClickable
-                ? `<button class="plate-trigger" data-open-project="${p.slug}" aria-label="Open ${p.shortTitle || p.title} case study">
-                     <img src="${p.homeImage}" alt="${p.title}" loading="lazy" />
-                     <span class="hover-badge" aria-hidden="true">View Project &rarr;</span>
-                   </button>`
-                : `<img src="${p.homeImage}" alt="${p.title}" loading="lazy" />`)
-            : `<span>Archive Slot ${p.index}</span>`}
-        </div>
-        <div class="work-card-meta">
+  const renderPairCard = (p, offset = false) => `
+    <article class="pair-card ${offset ? "is-offset" : ""} reveal ${offset ? "reveal-delay-1" : ""}">
+      <div class="plate-frame">
+        <button class="plate-trigger" data-open-project="${p.slug}" aria-label="Open ${p.shortTitle || p.title} case study">
+          <img src="${p.homeImage || p.heroImage}" alt="${p.title}" loading="lazy" />
+        </button>
+      </div>
+      <div class="pair-body">
+        <div class="spread-meta-row">
           <span>${p.index} / ${p.category}</span>
-          <span>${p.year}</span>
+          <span class="spread-year">${p.year}</span>
         </div>
         <h3>${p.title}</h3>
-        <p>${p.summary}</p>
-        ${isClickable ? `<button class="editorial-link work-card-cta" data-open-project="${p.slug}">Read Case Study <span aria-hidden="true">&rarr;</span></button>` : ""}
-      </article>
-    `;
-  }).join("");
+        <p class="spread-summary">${p.summary}</p>
+        ${p.specs ? `<p class="spread-specs">${p.specs}</p>` : ""}
+        <button class="editorial-link" data-open-project="${p.slug}">
+          Read Case Study <span aria-hidden="true">&rarr;</span>
+        </button>
+      </div>
+    </article>
+  `;
 
+  // Organic editorial pacing with zero orphan slots across 1, 2, 3, or 4+ projects
+  const chunks = [];
+  if (filtered.length >= 4) {
+    chunks.push(renderSpread(filtered[0], false));
+    chunks.push(`<div class="archive-pair">${renderPairCard(filtered[1], false)}${renderPairCard(filtered[2], true)}</div>`);
+    for (let i = 3; i < filtered.length; i++) {
+      chunks.push(renderSpread(filtered[i], i % 2 === 1));
+    }
+  } else if (filtered.length === 3) {
+    chunks.push(renderSpread(filtered[0], false));
+    chunks.push(`<div class="archive-pair">${renderPairCard(filtered[1], false)}${renderPairCard(filtered[2], true)}</div>`);
+  } else if (filtered.length === 2) {
+    chunks.push(renderSpread(filtered[0], false));
+    chunks.push(renderSpread(filtered[1], true));
+  } else {
+    chunks.push(renderSpread(filtered[0], false));
+  }
+
+  archiveEl.innerHTML = chunks.join("");
   initRevealObserver(document.getElementById("works"));
 }
 
@@ -639,11 +654,15 @@ function openCaseStudy(slug) {
         <p class="case-subtitle">${p.subtitle || p.summary}</p>
 
         <figure class="case-hero-img" style="margin:0;">
-          <button class="plate-trigger" data-lightbox-src="${p.heroImage}" data-lightbox-caption="${p.heroCaption || (p.shortTitle + " — Primary View")}">
-            <img src="${p.heroImage}" alt="${p.title}" />
-            <span class="hover-badge" aria-hidden="true">Zoom Plate &#8599;</span>
-          </button>
-          ${p.heroCaption ? `<figcaption class="plate-caption"><span>${p.heroCaption}</span></figcaption>` : ""}
+          <div class="plate-frame">
+            <button class="plate-trigger" data-lightbox-src="${p.heroImage}" data-lightbox-caption="${p.heroCaption || (p.shortTitle + " — Primary View")}">
+              <img src="${p.heroImage}" alt="${p.title}" />
+            </button>
+          </div>
+          <figcaption class="plate-caption">
+            <span>${p.heroCaption || (p.shortTitle + " — Primary View")}</span>
+            <span class="plate-caption-side"><span class="plate-inspect-hint">Zoom &#8599;</span></span>
+          </figcaption>
         </figure>
 
         <div class="meta-strip reveal">
@@ -666,13 +685,13 @@ function openCaseStudy(slug) {
         </div>
 
         ${p.kpis && p.kpis.length ? `
-          <div class="kpi-strip">
+          <div class="spec-ledger reveal">
             ${p.kpis.map((k, i) => `
-              <div class="kpi-card reveal reveal-delay-${(i % 4) + 1}">
-                <span class="kpi-accent" style="background:${k.accent || "var(--accent-terracotta)"};"></span>
-                <div class="kpi-value">${k.value}</div>
-                <div class="kpi-title">${k.title}</div>
-                <p class="kpi-desc">${k.desc}</p>
+              <div class="spec-ledger-cell">
+                <span class="spec-ledger-idx">0${i + 1} / SPEC</span>
+                <div class="spec-ledger-val">${k.value}</div>
+                <div class="spec-ledger-title">${k.title}</div>
+                <p class="spec-ledger-desc">${k.desc}</p>
               </div>
             `).join("")}
           </div>
@@ -691,16 +710,21 @@ function openCaseStudy(slug) {
             </div>
             <div class="zoning-grid">
               <figure class="zoning-figure reveal">
-                <button class="plate-trigger" data-lightbox-src="${p.zoningDiagram.src}" data-lightbox-caption="${p.zoningDiagram.caption}">
-                  <img src="${p.zoningDiagram.src}" alt="${p.zoningDiagram.caption}" loading="lazy" />
-                  <span class="hover-badge" aria-hidden="true">Zoom Diagram &#8599;</span>
-                </button>
+                <div class="plate-frame">
+                  <button class="plate-trigger" data-lightbox-src="${p.zoningDiagram.src}" data-lightbox-caption="${p.zoningDiagram.caption}">
+                    <img src="${p.zoningDiagram.src}" alt="${p.zoningDiagram.caption}" loading="lazy" />
+                  </button>
+                </div>
+                <figcaption class="plate-caption">
+                  <span>${p.zoningDiagram.caption}</span>
+                  <span class="plate-caption-side"><span class="plate-inspect-hint">Zoom Diagram &#8599;</span></span>
+                </figcaption>
               </figure>
-              <div class="zoning-legend reveal reveal-delay-2">
+              <div class="zoning-legend-list reveal reveal-delay-1">
                 ${(p.zoningDiagram.layers || []).map(l => `
-                  <div class="zoning-layer-card">
+                  <div class="zoning-legend-row">
                     <div class="zoning-layer-head">
-                      <span class="zoning-dot" style="background:${l.color};"></span>
+                      <span class="zoning-swatch" style="background:${l.color};"></span>
                       <span class="zoning-layer-title">${l.title}</span>
                     </div>
                     <p>${l.desc}</p>
@@ -737,17 +761,18 @@ function openCaseStudy(slug) {
             <div class="plan-sheets-stage reveal">
               ${p.floorPlans.sheets.map((sh, i) => `
                 <figure class="plan-sheet-card ${i === 0 ? "" : "hidden"}" data-plan-sheet="${i}">
-                  <button class="plate-trigger plan-sheet-trigger" data-lightbox-src="${sh.src}" data-lightbox-caption="${sh.caption}">
-                    <img src="${sh.src}" alt="${sh.caption}" loading="lazy" draggable="false" />
-                    <span class="hover-badge" aria-hidden="true">Inspect Working Drawing &#8599;</span>
-                  </button>
+                  <div class="plate-frame">
+                    <button class="plate-trigger plan-sheet-trigger" data-lightbox-src="${sh.src}" data-lightbox-caption="${sh.caption}">
+                      <img src="${sh.src}" alt="${sh.caption}" loading="lazy" draggable="false" />
+                    </button>
+                  </div>
                   <figcaption class="plan-sheet-meta">
                     <div class="plan-sheet-badges">
                       <span class="plan-badge-code">${sh.code}</span>
                       <span class="plan-badge-spec">SCALE ${sh.scale}</span>
                       <span class="plan-badge-spec">${sh.elevation}</span>
                     </div>
-                    <p class="plan-sheet-caption">${sh.caption}</p>
+                    <p class="plan-sheet-caption">${sh.caption} &middot; <strong style="color:var(--accent);">Click to Inspect &#8599;</strong></p>
                   </figcaption>
                 </figure>
               `).join("")}
@@ -768,15 +793,23 @@ function openCaseStudy(slug) {
         ` : ""}
 
         <div class="plates-grid">
-          ${(p.plates || []).map((pl, i) => `
-            <figure class="plate-card reveal reveal-delay-${(i % 2) + 1}">
-              <button class="plate-trigger" data-lightbox-src="${pl.src}" data-lightbox-caption="${pl.caption}">
-                <img src="${pl.src}" alt="${pl.caption}" loading="lazy" />
-                <span class="hover-badge" aria-hidden="true">Zoom &#8599;</span>
-              </button>
-              <figcaption class="plate-caption"><span>${pl.caption}</span></figcaption>
-            </figure>
-          `).join("")}
+          ${(p.plates || []).map((pl, i) => {
+            const pattern = ["plate-wide", "plate-major", "plate-minor", "plate-wide", "plate-minor", "plate-major"];
+            const cls = pattern[i % pattern.length];
+            return `
+              <figure class="plate-card ${cls} reveal ${i % 2 === 1 ? "reveal-delay-1" : ""}">
+                <div class="plate-frame">
+                  <button class="plate-trigger" data-lightbox-src="${pl.src}" data-lightbox-caption="${pl.caption}">
+                    <img src="${pl.src}" alt="${pl.caption}" loading="lazy" />
+                  </button>
+                </div>
+                <figcaption class="plate-caption">
+                  <span>${pl.caption}</span>
+                  <span class="plate-caption-side"><span class="plate-inspect-hint">Zoom &#8599;</span></span>
+                </figcaption>
+              </figure>
+            `;
+          }).join("")}
         </div>
 
         <div class="case-copyright-notice reveal">
